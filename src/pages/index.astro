@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
-import { songs, premiere, youtube, links, thumb, watch } from '../data/band';
+import { songs, premiere, youtube, interview, links, thumb, watch } from '../data/band';
 
 const beltA = ['MAUF', 'GEDANKENWERDEGANG', 'REST IN PEACE', 'HALT MICH FEST'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
@@ -129,7 +129,13 @@ const members = [
       <blockquote class="mx-auto max-w-6xl font-black text-[clamp(44px,10vw,170px)] uppercase leading-[.9]" data-quote>
         „{quote.map((w, i) => <span class={w === 'MAUF' ? 'text-acid' : ''} data-word>{w}{i < quote.length - 1 ? ' ' : ''}</span>)}“
       </blockquote>
-      <p class="mx-auto mt-8 max-w-6xl font-mono text-sm uppercase tracking-[.2em] opacity-60">Stuard, im Streit um den Songtitel</p>
+      <div class="mx-auto mt-8 flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-5">
+        <p class="font-mono text-sm uppercase tracking-[.2em] opacity-60">Stuard, im Streit um den Songtitel</p>
+        <a href={interview} target="_blank" rel="noopener" class="group inline-flex -rotate-2 items-center gap-3 border-2 border-acid px-5 py-3 font-mono text-sm font-bold uppercase tracking-[.15em] text-acid transition hover:rotate-0 hover:bg-acid hover:text-ink" data-reveal>
+          Ganzes Interview lesen <span class="transition-transform group-hover:translate-x-1">↗</span>
+          <span class="font-normal normal-case tracking-normal opacity-70 group-hover:opacity-100">indiecharts.at</span>
+        </a>
+      </div>
     </section>
 
     <Torn top="ink" bottom="paper" seed={9} />
