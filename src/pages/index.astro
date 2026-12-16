@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
-import { songs, premiere, youtube, interview, live, links, services, thumb, watch } from '../data/band';
+import { songs, premiere, youtube, interview, live, email, labelEmail, links, services, thumb, watch } from '../data/band';
 
 const beltA = ['HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
@@ -241,9 +241,11 @@ const members = [
     <section id="kontakt" class="bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
       <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]" data-reveal>Schreib<br /><span class="text-blood">uns.</span></h2>
       <p class="mt-8 max-w-[44ch] text-lg" data-reveal>Für Anfragen, Auftritte und Presse.</p>
-      <div class="mt-6 inline-block border-2 border-dashed border-paper/60 px-5 py-4 font-mono text-sm opacity-80" data-reveal>
-        <b class="text-acid">Platzhalter:</b> hier kommt eure E-Mail-Adresse hin.
-      </div>
+      <a href={`mailto:${email}`} class="mt-8 inline-block max-w-full -rotate-1 bg-acid px-6 py-5 font-black text-[clamp(20px,4.2vw,56px)] lowercase leading-none text-ink shadow-[8px_8px_0_#ff2d55] transition [overflow-wrap:anywhere] hover:rotate-0 hover:bg-paper" data-reveal>
+        {email} <span class="font-mono text-base">↗</span>
+      </a>
+      <p class="mt-10 font-mono text-sm uppercase tracking-[.2em] opacity-60" data-reveal>Label · 34TO7RECORDS</p>
+      <a href={`mailto:${labelEmail}`} class="mt-3 inline-block max-w-full border-b-2 border-paper/40 pb-1 font-mono text-[clamp(15px,2.2vw,24px)] transition [overflow-wrap:anywhere] hover:border-acid hover:text-acid" data-reveal>{labelEmail} ↗</a>
     </section>
   </main>
 

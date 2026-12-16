@@ -58,6 +58,8 @@ export const songs: Song[] = [
 export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
+export const email = 'wirnennenuns@hotmail.com';
+export const labelEmail = 'label34to7records@hotmail.com';
 
 // Der erste und einzige Live-Auftritt
 export const live = { yt: 's_Y0DfisW4Y', venue: 'Ayers Rock', city: 'Baden', year: '1999', len: '10:19' };
