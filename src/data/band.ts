@@ -64,6 +64,7 @@ export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
 export const playlist = 'https://www.youtube.com/playlist?list=PLWrqBEIShTrM';
 export const facebook = 'https://www.facebook.com/wirnennenuns';
+export const instagram = 'https://www.instagram.com/wirnennenuns/';
 export const email = 'wirnennenuns@hotmail.com';
 export const labelEmail = 'label34to7records@hotmail.com';
 
@@ -79,7 +80,7 @@ export const links: { name: string; sub: string; href?: string }[] = [
   { name: 'YouTube', sub: '@wirnennenuns', href: youtube },
   { name: 'Indiecharts', sub: 'Interview', href: interview },
   { name: 'Facebook', sub: '/wirnennenuns', href: facebook },
-  { name: 'Instagram', sub: 'folgt bald' },
+  { name: 'Instagram', sub: '@wirnennenuns', href: instagram },
 ];
 
 export const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
