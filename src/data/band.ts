@@ -1,11 +1,18 @@
 // Alle Inhalte der Seite an einer Stelle. Neuer Song oder neues Video: hier eintragen, fertig.
 
+// Smartlinks: EAN aus artistcamp.com
+const smart = (ean: string) => `https://smartlinks.artistcamp.com/${ean}/`;
+
+export const services = ['Spotify', 'iTunes', 'Amazon', 'Deezer', 'Tidal', 'YouTube Music'];
+
 export type Song = {
   nr: string;
   title: string;
+  display?: string; // Anzeige mit Trennhilfe, z. B. weicher Trennstrich
   yt: string; // YouTube-ID
   info: string; // Länge oder Datum
   tag?: string;
+  smart?: string; // Smartlink zu allen Streaming-Diensten (Artistcamp)
   text: string;
 };
 
@@ -15,13 +22,16 @@ export const songs: Song[] = [
     title: 'MAUF',
     tag: 'Single',
     yt: '3YUTvivUr2c',
+    smart: smart('9008798776009'),
     info: '5:31',
     text: 'Die aktuelle Single. Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
   },
   {
     nr: '02',
     title: 'GEDANKENWERDEGANG',
+    display: 'GEDANKEN\u00ADWERDEGANG',
     yt: 'QiUvZnbwnck',
+    smart: smart('9008798751587'),
     info: '4:05',
     text: 'Eine Neuinterpretation. Das Stück wurde ursprünglich schon 1999 aufgeführt.',
   },
@@ -29,6 +39,7 @@ export const songs: Song[] = [
     nr: '03',
     title: 'REST IN PEACE',
     yt: 'D2hh5c03bO8',
+    smart: smart('9008798776023'),
     info: '3:57',
     text: 'Erschienen im August 2026.',
   },

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
-import { songs, premiere, youtube, interview, links, thumb, watch } from '../data/band';
+import { songs, premiere, youtube, interview, links, services, thumb, watch } from '../data/band';
 
 const beltA = ['MAUF', 'GEDANKENWERDEGANG', 'REST IN PEACE', 'HALT MICH FEST'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
@@ -68,20 +68,28 @@ const members = [
     <section id="songs" class="px-5 py-20 md:px-10 md:py-28">
       <div class="mb-12 flex items-end justify-between gap-6" data-reveal>
         <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]">Setlist</h2>
-        <span class="stamp text-sm md:text-base">Seite A</span>
+        <div class="flex flex-col items-end gap-4">
+          <span class="stamp text-sm md:text-base">Seite A</span>
+          <span class="hidden max-w-[24ch] text-right font-mono text-xs uppercase tracking-[.15em] opacity-60 md:block">Klick auf einen Song: Spotify, iTunes und Co.</span>
+        </div>
       </div>
       <ol class="border-t-2 border-ink">
         {songs.map((s) => (
           <li data-reveal>
-            <a href={watch(s.yt)} target="_blank" rel="noopener" data-peek={thumb(s.yt)}
+            <a href={s.smart ?? watch(s.yt)} target="_blank" rel="noopener" data-peek={thumb(s.yt)} aria-label={s.smart ? `${s.title} hören auf Spotify, iTunes und mehr` : `${s.title} Premiere auf YouTube`}
                class="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[5rem_1fr_auto] md:px-3">
               <span class="font-mono text-sm text-blood">{s.nr}</span>
               <span>
-                <span class="inline-block max-w-full font-black text-[clamp(28px,6vw,84px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.title}</span>
+                <span class="inline-block max-w-full font-black text-[clamp(24px,5vw,80px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.display ?? s.title}</span>
                 {s.tag && <span class="ml-3 inline-block -rotate-3 bg-acid px-2 py-0.5 align-middle font-mono text-xs font-bold uppercase tracking-widest text-ink">{s.tag}</span>}
                 <span class="mt-2 block max-w-[60ch] text-base opacity-70">{s.text}</span>
+                {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}</span>}
               </span>
-              <span class="col-start-2 mt-2 font-mono text-sm md:col-start-3 md:mt-0">{s.info} ↗</span>
+              <span class="col-start-2 mt-3 md:col-start-3 md:mt-0">
+                {s.smart
+                  ? <span class="inline-block -rotate-2 bg-ink px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[.15em] text-paper transition group-hover:bg-acid group-hover:text-ink">▶ Hören</span>
+                  : <span class="font-mono text-sm">{s.info} ↗</span>}
+              </span>
             </a>
           </li>
         ))}
@@ -112,7 +120,7 @@ const members = [
                 </span>
               </span>
               <span class="mt-4 flex items-baseline justify-between gap-4">
-                <span class="min-w-0 font-black text-[clamp(24px,3.2vw,44px)] uppercase leading-none [overflow-wrap:anywhere]">{s.title}</span>
+                <span class="min-w-0 font-black text-[clamp(24px,3.2vw,44px)] uppercase leading-none [overflow-wrap:anywhere]">{s.display ?? s.title}</span>
                 <span class="font-mono text-xs uppercase tracking-widest opacity-60">{s.info}</span>
               </span>
             </button>
