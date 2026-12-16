@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
-import { songs, premiere, youtube, interview, links, services, thumb, watch } from '../data/band';
+import { songs, premiere, youtube, interview, live, links, services, thumb, watch } from '../data/band';
 
 const beltA = ['HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
@@ -21,6 +21,7 @@ const members = [
     <nav class="flex gap-5 font-mono text-xs uppercase tracking-[.18em] text-paper md:gap-8">
       <a href="#songs" class="hover:line-through">Songs</a>
       <a href="#videos" class="hidden hover:line-through sm:inline">Videos</a>
+      <a href="#live" class="hidden hover:line-through md:inline">Live</a>
       <a href="#band" class="hidden hover:line-through sm:inline">Band</a>
       <a href="#kontakt" class="hover:line-through">Kontakt</a>
     </nav>
@@ -143,6 +144,45 @@ const members = [
           Ganzes Interview lesen <span class="transition-transform group-hover:translate-x-1">↗</span>
           <span class="font-normal normal-case tracking-normal opacity-70 group-hover:opacity-100">indiecharts.at</span>
         </a>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section id="live" class="bg-ink px-5 pb-28 text-paper md:px-10 md:pb-36">
+      <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+        <div data-reveal>
+          <p class="font-mono text-xs uppercase tracking-[.25em] text-acid">Live · {live.year}</p>
+          <h2 class="mt-4 font-black text-[clamp(48px,9vw,140px)] uppercase leading-[.85]">Einmal<br /><span class="text-blood">live.</span></h2>
+          <p class="mt-8 max-w-[38ch] text-lg">{live.venue} in {live.city}, {live.year}. Der erste und bis heute einzige Auftritt von WIR NENNEN UNS. {live.len.split(':')[0]} Minuten Mitschnitt.</p>
+          <p class="mt-4 max-w-[38ch] font-mono text-sm opacity-60">Im selben Jahr stand auch GEDANKENWERDEGANG zum ersten Mal auf der Bühne.</p>
+        </div>
+
+        <!-- Konzertticket -->
+        <div class="relative" data-card style="--tilt:2deg">
+          <span class="tape -top-3 left-10 -rotate-3"></span>
+          <div class="flex flex-col bg-paper text-ink shadow-[10px_10px_0_#dfff1a] sm:flex-row">
+            <button type="button" data-play={live.yt} data-title={`Live · ${live.venue} ${live.city} ${live.year}`}
+                    class="group relative block flex-1 cursor-pointer p-3 text-left" aria-label={`Live-Mitschnitt ${live.venue} ${live.year} abspielen`}>
+              <span class="xerox block aspect-video border-2 border-ink">
+                <img src={thumb(live.yt)} alt="" loading="lazy" width="480" height="360" />
+                <span class="absolute inset-0 z-[1] grid place-items-center">
+                  <span class="grid h-20 w-20 place-items-center rounded-full bg-acid text-3xl text-ink transition group-hover:scale-110">▶</span>
+                </span>
+              </span>
+            </button>
+            <div class="relative flex flex-col justify-between gap-4 border-t-2 border-dashed border-ink p-5 sm:w-48 sm:border-l-2 sm:border-t-0">
+              <span aria-hidden="true" class="absolute -left-3 -top-3 hidden h-6 w-6 rounded-full bg-ink sm:block"></span>
+              <span aria-hidden="true" class="absolute -bottom-3 -left-3 hidden h-6 w-6 rounded-full bg-ink sm:block"></span>
+              <p class="font-mono text-[11px] uppercase tracking-[.25em]">Eintrittskarte</p>
+              <dl class="grid gap-2 font-mono text-sm">
+                <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Ort</dt><dd class="font-bold">{live.venue}, {live.city}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Jahr</dt><dd class="font-bold">{live.year}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Dauer</dt><dd class="font-bold">{live.len}</dd></div>
+              </dl>
+              <span class="stamp self-start text-sm" data-stamp>Einmalig</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

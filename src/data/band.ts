@@ -58,6 +58,9 @@ export const songs: Song[] = [
 export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
+
+// Der erste und einzige Live-Auftritt
+export const live = { yt: 's_Y0DfisW4Y', venue: 'Ayers Rock', city: 'Baden', year: '1999', len: '10:19' };
 export const interview = 'https://indiecharts.at/magazin/wir-nennen-uns-mauf-passt-eh';
 
 export const links: { name: string; sub: string; href?: string }[] = [
