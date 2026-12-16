@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 import { songs, premiere, youtube, interview, live, email, labelEmail, links, services, thumb, watch } from '../data/band';
 
 const beltA = ['HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
@@ -112,6 +113,13 @@ const members = [
           <figure class="relative min-w-0" data-card style={`--tilt:${tilts[i % tilts.length]}deg`}>
             <span class="tape -top-3 left-6 -rotate-6"></span>
             <span class="tape -top-2 right-8 rotate-6"></span>
+            {s.premiere && (
+              <span class="pointer-events-none absolute -right-3 -top-8 z-10 flex h-28 w-28 rotate-12 flex-col items-center justify-center rounded-full bg-blood p-3 text-center text-paper shadow-[5px_5px_0_#dfff1a] md:h-32 md:w-32" data-stamp>
+                <span class="font-mono text-[10px] uppercase tracking-[.2em]">Premiere</span>
+                <span class="font-black text-lg leading-none md:text-xl">28.12.</span>
+                <span class="mt-1 font-mono text-[11px] font-bold" data-countdown={premiere.at}>00:00</span>
+              </span>
+            )}
             <button type="button" data-play={s.yt} data-title={s.title}
                     class="group block w-full cursor-pointer text-left" aria-label={`Video ${s.title} abspielen`}>
               <span class="xerox block aspect-video border-4 border-paper">
@@ -153,7 +161,7 @@ const members = [
         <div data-reveal>
           <p class="font-mono text-xs uppercase tracking-[.25em] text-acid">Live · {live.year}</p>
           <h2 class="mt-4 font-black text-[clamp(48px,9vw,140px)] uppercase leading-[.85]">Einmal<br /><span class="text-blood">live.</span></h2>
-          <p class="mt-8 max-w-[38ch] text-lg">{live.venue} in {live.city}, {live.year}. Der erste und bis heute einzige Auftritt von WIR NENNEN UNS. {live.len.split(':')[0]} Minuten Mitschnitt.</p>
+          <p class="mt-8 max-w-[38ch] text-lg">Samstag, {live.date}, {live.venue} in {live.city}. „{live.event}“ auf der neuen Bühne, mit Vegetation und Rosarot, freier Eintritt. Der erste und bis heute einzige Auftritt von WIR NENNEN UNS. {live.len.split(':')[0]} Minuten Mitschnitt.</p>
           <p class="mt-4 max-w-[38ch] font-mono text-sm opacity-60">Im selben Jahr stand auch GEDANKENWERDEGANG zum ersten Mal auf der Bühne.</p>
         </div>
 
@@ -176,13 +184,32 @@ const members = [
               <p class="font-mono text-[11px] uppercase tracking-[.25em]">Eintrittskarte</p>
               <dl class="grid gap-2 font-mono text-sm">
                 <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Ort</dt><dd class="font-bold">{live.venue}, {live.city}</dd></div>
-                <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Jahr</dt><dd class="font-bold">{live.year}</dd></div>
+                <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Datum</dt><dd class="font-bold">{live.date}</dd></div>
                 <div><dt class="text-[10px] uppercase tracking-widest opacity-60">Dauer</dt><dd class="font-bold">{live.len}</dd></div>
               </dl>
               <span class="stamp self-start text-sm" data-stamp>Einmalig</span>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Flyer und Foto von damals -->
+      <div class="mt-24 grid items-center gap-16 md:grid-cols-[.8fr_1.2fr] md:gap-12">
+        <figure class="relative mx-auto w-full max-w-sm" data-card style="--tilt:-3deg">
+          <span class="tape -top-3 left-1/2 -translate-x-1/2 rotate-2"></span>
+          <a href={`${base}${live.flyer}`} target="_blank" rel="noopener" class="block border-4 border-paper shadow-[10px_10px_0_#ff2d55]">
+            <img src={`${base}${live.flyer}`} alt={`Originalflyer: ${live.event} im ${live.venue}, live: ${live.lineup.join(', ')}. Samstag ${live.date} ab 20 Uhr, neue Bühne, freier Eintritt.`} loading="lazy" width="1138" height="1600" class="block h-auto w-full" />
+          </a>
+          <figcaption class="mt-4 font-mono text-xs uppercase tracking-[.2em] opacity-70">Der Originalflyer, 1999</figcaption>
+        </figure>
+        <figure class="relative" data-card style="--tilt:2deg">
+          <span class="tape -top-3 left-8 -rotate-6"></span>
+          <span class="tape -top-3 right-8 rotate-6"></span>
+          <a href={`${base}${live.foto}`} target="_blank" rel="noopener" class="block bg-paper p-3 pb-14 text-ink shadow-[10px_10px_0_#dfff1a] md:p-4 md:pb-16">
+            <img src={`${base}${live.foto}`} alt={`Gruppenfoto im ${live.venue} in ${live.city}, 1999: vier junge Männer mit Bierflaschen auf einer blauen Sitzbank, daneben ein Gitarrenkoffer.`} loading="lazy" width="1170" height="806" class="block h-auto w-full" />
+            <span class="absolute bottom-4 left-5 font-type text-xl md:bottom-5 md:text-2xl">{live.venue}, {live.date}</span>
+          </a>
+        </figure>
       </div>
     </section>
 

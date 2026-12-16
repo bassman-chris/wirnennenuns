@@ -12,6 +12,7 @@ export type Song = {
   yt: string; // YouTube-ID
   info: string; // Länge oder Datum
   tag?: string;
+  premiere?: boolean;
   smart?: string; // Smartlink zu allen Streaming-Diensten (Artistcamp)
   text: string;
 };
@@ -21,7 +22,8 @@ export const songs: Song[] = [
   {
     nr: '04',
     title: 'HALT MICH FEST',
-    tag: 'Premiere',
+    tag: 'Single',
+    premiere: true,
     yt: 'XFFq8LqOdJY',
     info: '28.12.2026',
     text: 'Der nächste Song. Das Video feiert am 28. Dezember 2026 um Mitternacht Premiere auf YouTube.',
@@ -29,6 +31,7 @@ export const songs: Song[] = [
   {
     nr: '03',
     title: 'REST IN PEACE',
+    tag: 'Single',
     yt: 'D2hh5c03bO8',
     smart: smart('9008798776023'),
     info: '3:57',
@@ -46,6 +49,7 @@ export const songs: Song[] = [
   {
     nr: '01',
     title: 'GEDANKENWERDEGANG',
+    tag: 'Single',
     display: 'GEDANKEN\u00ADWERDEGANG',
     yt: 'QiUvZnbwnck',
     smart: smart('9008798751587'),
@@ -63,7 +67,11 @@ export const email = 'wirnennenuns@hotmail.com';
 export const labelEmail = 'label34to7records@hotmail.com';
 
 // Der erste und einzige Live-Auftritt
-export const live = { yt: 's_Y0DfisW4Y', venue: 'Ayers Rock', city: 'Baden', year: '1999', len: '10:19' };
+export const live = {
+  yt: 's_Y0DfisW4Y', venue: 'Ayers Rock', city: 'Baden', year: '1999', date: '18.12.1999', len: '10:19',
+  event: 'Das Wirrspiel', lineup: ['Vegetation', 'WIR NENNEN UNS', 'Rosarot'],
+  flyer: 'img/flyer-1999.jpg', foto: 'img/foto-1999.jpg',
+};
 export const interview = 'https://indiecharts.at/magazin/wir-nennen-uns-mauf-passt-eh';
 
 export const links: { name: string; sub: string; href?: string }[] = [
