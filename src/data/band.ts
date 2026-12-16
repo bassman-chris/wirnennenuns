@@ -58,6 +58,7 @@ export const songs: Song[] = [
 export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
+export const facebook = 'https://www.facebook.com/wirnennenuns';
 export const email = 'wirnennenuns@hotmail.com';
 export const labelEmail = 'label34to7records@hotmail.com';
 
@@ -68,7 +69,7 @@ export const interview = 'https://indiecharts.at/magazin/wir-nennen-uns-mauf-pas
 export const links: { name: string; sub: string; href?: string }[] = [
   { name: 'YouTube', sub: '@wirnennenuns', href: youtube },
   { name: 'Indiecharts', sub: 'Interview', href: interview },
-  { name: 'Facebook', sub: 'folgt bald' },
+  { name: 'Facebook', sub: '/wirnennenuns', href: facebook },
   { name: 'Instagram', sub: 'folgt bald' },
 ];
 
