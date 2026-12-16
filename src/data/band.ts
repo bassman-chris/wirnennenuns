@@ -16,24 +16,15 @@ export type Song = {
   text: string;
 };
 
+// Reihenfolge: neuester Release oben, ältester unten. nr = Release-Nummer (01 = erster Release).
 export const songs: Song[] = [
   {
-    nr: '01',
-    title: 'MAUF',
-    tag: 'Single',
-    yt: '3YUTvivUr2c',
-    smart: smart('9008798776009'),
-    info: '5:31',
-    text: 'Die aktuelle Single. Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
-  },
-  {
-    nr: '02',
-    title: 'GEDANKENWERDEGANG',
-    display: 'GEDANKEN\u00ADWERDEGANG',
-    yt: 'QiUvZnbwnck',
-    smart: smart('9008798751587'),
-    info: '4:05',
-    text: 'Eine Neuinterpretation. Das Stück wurde ursprünglich schon 1999 aufgeführt.',
+    nr: '04',
+    title: 'HALT MICH FEST',
+    tag: 'Premiere',
+    yt: 'XFFq8LqOdJY',
+    info: '28.12.2026',
+    text: 'Der nächste Song. Das Video feiert am 28. Dezember 2026 um Mitternacht Premiere auf YouTube.',
   },
   {
     nr: '03',
@@ -44,12 +35,22 @@ export const songs: Song[] = [
     text: 'Erschienen im August 2026.',
   },
   {
-    nr: '04',
-    title: 'HALT MICH FEST',
-    tag: 'Premiere',
-    yt: 'XFFq8LqOdJY',
-    info: '28.12.2026',
-    text: 'Der nächste Song. Das Video feiert am 28. Dezember 2026 um Mitternacht Premiere auf YouTube.',
+    nr: '02',
+    title: 'MAUF',
+    tag: 'Single',
+    yt: '3YUTvivUr2c',
+    smart: smart('9008798776009'),
+    info: '5:31',
+    text: 'Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
+  },
+  {
+    nr: '01',
+    title: 'GEDANKENWERDEGANG',
+    display: 'GEDANKEN\u00ADWERDEGANG',
+    yt: 'QiUvZnbwnck',
+    smart: smart('9008798751587'),
+    info: '4:05',
+    text: 'Eine Neuinterpretation. Das Stück wurde ursprünglich schon 1999 aufgeführt.',
   },
 ];
 
