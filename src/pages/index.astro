@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-import { songs, premiere, youtube, interview, live, email, labelEmail, links, services, thumb, watch } from '../data/band';
+import { songs, premiere, youtube, playlist, interview, live, email, labelEmail, links, services, thumb, watch } from '../data/band';
 
 const beltA = ['HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
@@ -136,7 +136,8 @@ const members = [
           </figure>
         ))}
       </div>
-      <div class="mt-20 text-center" data-reveal>
+      <div class="mt-20 flex flex-wrap items-center justify-center gap-5" data-reveal>
+        <a href={playlist} target="_blank" rel="noopener" class="inline-block -rotate-1 border-2 border-acid px-7 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-acid transition hover:rotate-0 hover:bg-acid hover:text-ink">Alle Singles am Stück ↗</a>
         <a href={youtube} target="_blank" rel="noopener" class="inline-block bg-acid px-7 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-ink transition hover:-rotate-2 hover:bg-blood hover:text-paper">Kanal abonnieren ↗</a>
       </div>
     </section>

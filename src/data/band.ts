@@ -62,6 +62,7 @@ export const songs: Song[] = [
 export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
+export const playlist = 'https://www.youtube.com/playlist?list=PLWrqBEIShTrM';
 export const facebook = 'https://www.facebook.com/wirnennenuns';
 export const email = 'wirnennenuns@hotmail.com';
 export const labelEmail = 'label34to7records@hotmail.com';
