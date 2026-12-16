@@ -241,7 +241,7 @@ const members = [
     <section id="kontakt" class="bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
       <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]" data-reveal>Schreib<br /><span class="text-blood">uns.</span></h2>
       <p class="mt-8 max-w-[44ch] text-lg" data-reveal>Für Anfragen, Auftritte und Presse.</p>
-      <a href={`mailto:${email}`} class="mt-8 inline-block max-w-full -rotate-1 bg-acid px-6 py-5 font-black text-[clamp(20px,4.2vw,56px)] lowercase leading-none text-ink shadow-[8px_8px_0_#ff2d55] transition [overflow-wrap:anywhere] hover:rotate-0 hover:bg-paper" data-reveal>
+      <a href={`mailto:${email}`} class="mt-8 inline-block max-w-full -rotate-1 bg-acid px-6 py-5 font-black text-[clamp(16px,4.2vw,56px)] lowercase leading-none text-ink shadow-[8px_8px_0_#ff2d55] transition [overflow-wrap:anywhere] hover:rotate-0 hover:bg-paper" data-reveal>
         {email} <span class="font-mono text-base">↗</span>
       </a>
       <p class="mt-10 font-mono text-sm uppercase tracking-[.2em] opacity-60" data-reveal>Label · 34TO7RECORDS</p>
@@ -251,11 +251,35 @@ const members = [
 
   <footer class="bg-ink px-5 pb-16 pt-6 font-mono text-sm text-paper/70 md:px-10">
     <div class="border-t border-paper/20 pt-8">
-      <h4 class="mb-3 text-xs uppercase tracking-[.25em] text-paper">Impressum</h4>
-      <div class="max-w-[60ch] border-2 border-dashed border-paper/40 px-4 py-3">
-        <b class="text-acid">Platzhalter:</b> Name, Anschrift und Kontakt der verantwortlichen Person eintragen. Bitte vor dem Online-Gang prüfen, was in Österreich nötig ist.
+      <div class="grid gap-12 md:grid-cols-2">
+        <section id="impressum" aria-labelledby="impressum-h">
+          <h4 id="impressum-h" class="mb-4 text-xs uppercase tracking-[.25em] text-paper">Impressum</h4>
+          <p class="mb-4 text-xs opacity-70">Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
+          <dl class="grid grid-cols-1 gap-x-4 gap-y-1 leading-relaxed [overflow-wrap:anywhere] sm:grid-cols-[9rem_1fr] sm:gap-y-3">
+            <dt class="mt-3 text-xs uppercase tracking-widest opacity-60 sm:mt-0">Medieninhaber</dt>
+            <dd class="text-paper">Christian Rieger<br />Winzendorf, Österreich</dd>
+            <dt class="mt-3 text-xs uppercase tracking-widest opacity-60 sm:mt-0">Kontakt</dt>
+            <dd><a href={`mailto:${email}`} class="text-paper underline decoration-paper/40 underline-offset-4 hover:text-acid">{email}</a></dd>
+            <dt class="mt-3 text-xs uppercase tracking-widest opacity-60 sm:mt-0">Inhalt</dt>
+            <dd>Website des Musikprojekts WIR NENNEN UNS. Information über die Band, ihre Songs, Videos und Auftritte.</dd>
+            <dt class="mt-3 text-xs uppercase tracking-widest opacity-60 sm:mt-0">Label</dt>
+            <dd>34TO7RECORDS · <a href={`mailto:${labelEmail}`} class="underline decoration-paper/40 underline-offset-4 hover:text-acid">{labelEmail}</a></dd>
+          </dl>
+          <p class="mt-6 text-xs leading-relaxed opacity-70">Für Inhalte verlinkter Seiten (YouTube, Streaming-Dienste, Presse) sind deren Betreiber verantwortlich.</p>
+        </section>
+
+        <section id="datenschutz" aria-labelledby="datenschutz-h">
+          <h4 id="datenschutz-h" class="mb-4 text-xs uppercase tracking-[.25em] text-paper">Datenschutz</h4>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <p>Diese Seite setzt keine Cookies und verwendet kein Tracking. Schriften werden mit der Seite ausgeliefert, nicht von Google Fonts geladen.</p>
+            <p><b class="text-paper">Hosting:</b> GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse, um die Seite auszuliefern.</p>
+            <p><b class="text-paper">YouTube:</b> Vorschaubilder der Videos werden von Servern von Google geladen, dabei wird die IP-Adresse übertragen. Videos starten erst nach einem Klick, im erweiterten Datenschutzmodus (youtube-nocookie.com). Erst dann gelten die Datenschutzbestimmungen von Google.</p>
+            <p><b class="text-paper">Links:</b> Smartlinks führen zu Artistcamp und von dort zu Streaming-Diensten. Dort gelten deren eigene Datenschutzbestimmungen.</p>
+            <p>Fragen zu deinen Daten, Auskunft oder Löschung: <a href={`mailto:${email}`} class="underline decoration-paper/40 underline-offset-4 hover:text-acid">{email}</a>. Beschwerden kannst du bei der österreichischen Datenschutzbehörde einbringen.</p>
+          </div>
+        </section>
       </div>
-      <p class="mt-8">© 2026 WIR NENNEN UNS</p>
+      <p class="mt-12">© 2026 WIR NENNEN UNS · <a href="#impressum" class="hover:text-acid">Impressum</a> · <a href="#datenschutz" class="hover:text-acid">Datenschutz</a></p>
     </div>
   </footer>
 
