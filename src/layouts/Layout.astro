@@ -1,0 +1,41 @@
+---
+import '@fontsource/archivo-black';
+import '@fontsource/special-elite';
+import '@fontsource/rubik-mono-one';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = 'WIR NENNEN UNS';
+const description = 'WIR NENNEN UNS: Sprechgesang über einem Post-Punk-Soundteppich. Indie aus Baden und Wien. Songs, Videos, Band.';
+const ogImage = 'https://i.ytimg.com/vi/3YUTvivUr2c/hqdefault.jpg';
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#0e0e0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <slot />
+    <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter="url(#grain-f)" />
+    </svg>
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

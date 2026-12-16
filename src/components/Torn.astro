@@ -1,0 +1,13 @@
+---
+// Gerissene Papierkante zwischen zwei Abschnitten
+interface Props { top: 'paper' | 'ink' | 'acid' | 'paper-2'; bottom: 'paper' | 'ink' | 'acid' | 'paper-2'; seed?: number }
+const { top, bottom, seed = 7 } = Astro.props;
+let s = seed * 9973;
+const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+let d = 'M0,40 L0,20 ';
+for (let x = 0; x <= 1440; x += 18) d += `L${x},${(6 + rnd() * 26).toFixed(1)} `;
+d += 'L1440,40 Z';
+---
+<div aria-hidden="true" class="relative -my-px" style={`background:var(--color-${top})`}>
+  <svg class="block h-6 w-full md:h-10" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d={d} style={`fill:var(--color-${bottom})`} /></svg>
+</div>

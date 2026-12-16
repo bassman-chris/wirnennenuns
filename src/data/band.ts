@@ -1,0 +1,58 @@
+// Alle Inhalte der Seite an einer Stelle. Neuer Song oder neues Video: hier eintragen, fertig.
+
+export type Song = {
+  nr: string;
+  title: string;
+  yt: string; // YouTube-ID
+  info: string; // Länge oder Datum
+  tag?: string;
+  text: string;
+};
+
+export const songs: Song[] = [
+  {
+    nr: '01',
+    title: 'MAUF',
+    tag: 'Single',
+    yt: '3YUTvivUr2c',
+    info: '5:31',
+    text: 'Die aktuelle Single. Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
+  },
+  {
+    nr: '02',
+    title: 'GEDANKENWERDEGANG',
+    yt: 'QiUvZnbwnck',
+    info: '4:05',
+    text: 'Eine Neuinterpretation. Das Stück wurde ursprünglich schon 1999 aufgeführt.',
+  },
+  {
+    nr: '03',
+    title: 'REST IN PEACE',
+    yt: 'D2hh5c03bO8',
+    info: '3:57',
+    text: 'Erschienen im August 2026.',
+  },
+  {
+    nr: '04',
+    title: 'HALT MICH FEST',
+    tag: 'Premiere',
+    yt: 'XFFq8LqOdJY',
+    info: '28.12.2026',
+    text: 'Der nächste Song. Das Video feiert am 28. Dezember 2026 um Mitternacht Premiere auf YouTube.',
+  },
+];
+
+// Premiere HALT MICH FEST, Wiener Zeit
+export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
+
+export const youtube = 'https://www.youtube.com/@wirnennenuns';
+
+export const links: { name: string; sub: string; href?: string }[] = [
+  { name: 'YouTube', sub: '@wirnennenuns', href: youtube },
+  { name: 'Indiecharts', sub: 'Presse', href: 'https://indiecharts.at/magazin/wir-nennen-uns-mauf-passt-eh' },
+  { name: 'Facebook', sub: 'folgt bald' },
+  { name: 'Instagram', sub: 'folgt bald' },
+];
+
+export const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+export const watch = (id: string) => `https://youtu.be/${id}`;

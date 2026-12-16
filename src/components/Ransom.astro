@@ -1,0 +1,17 @@
+---
+// Text als ausgeschnittene Zeitungsbuchstaben. Screenreader lesen den normalen Text.
+interface Props { text: string; seed?: number; class?: string }
+const { text, seed = 3, class: cls = '' } = Astro.props;
+let s = seed * 7919;
+const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+const words = text.split(' ').map((w) =>
+  [...w].map((ch) => ({ ch, style: Math.floor(rnd() * 6), r: (rnd() * 14 - 7).toFixed(1) }))
+);
+---
+<span class={cls} aria-label={text} role="text">
+  {words.map((w) => (
+    <span class="inline-block whitespace-nowrap" aria-hidden="true">
+      {w.map((l) => <span class={`rl rl-${l.style}`} style={`--r:${l.r}deg`} data-letter>{l.ch}</span>)}
+    </span>
+  ))}
+</span>

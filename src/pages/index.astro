@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Torn from '../components/Torn.astro';
+import Ransom from '../components/Ransom.astro';
+import { songs, premiere, youtube, links, thumb, watch } from '../data/band';
+
+const beltA = ['MAUF', 'GEDANKENWERDEGANG', 'REST IN PEACE', 'HALT MICH FEST'];
+const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '34TO7RECORDS'];
+const tilts = [-3.5, 2.5, -1.5, 3];
+const quote = 'Wieso? MAUF passt eh!'.split(' ');
+const members = [
+  { name: 'CHRIS', rows: [['Rolle', 'Gründer'], ['Macht', 'Musik, Text, Videoschnitt'], ['Ort', 'Eigenes Tonstudio']], stamp: 'Studio', tilt: -1.5 },
+  { name: 'STUARD', rows: [['Rolle', 'Stimme'], ['Macht', 'Vocals, Lyrics'], ['Label', '34TO7RECORDS']], stamp: '34TO7', tilt: 1.5 },
+];
+---
+
+<Layout>
+  <!-- Kopfleiste -->
+  <header class="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-3 mix-blend-difference md:px-10">
+    <a href="#top" class="font-black text-lg tracking-tight text-paper">W.N.U.</a>
+    <nav class="flex gap-5 font-mono text-xs uppercase tracking-[.18em] text-paper md:gap-8">
+      <a href="#songs" class="hover:line-through">Songs</a>
+      <a href="#videos" class="hidden hover:line-through sm:inline">Videos</a>
+      <a href="#band" class="hidden hover:line-through sm:inline">Band</a>
+      <a href="#kontakt" class="hover:line-through">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pb-16 pt-28 md:px-10">
+      <p class="mb-6 font-mono text-xs uppercase tracking-[.25em]" data-fade>Indie aus Österreich · Baden · Wien</p>
+      <h1 class="text-[clamp(54px,14.5vw,230px)] leading-[.95]" data-hero>
+        <Ransom text="WIR NENNEN UNS" seed={11} />
+      </h1>
+      <p class="mt-10 max-w-[30ch] text-[clamp(19px,2.4vw,28px)] leading-snug" data-type>
+        Sprechgesang über einem Post-Punk-Soundteppich. Aufgenommen im eigenen Studio, geschnitten von Hand.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3" data-fade>
+        <a href={youtube} target="_blank" rel="noopener" class="border-2 border-ink bg-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-paper transition hover:-rotate-2 hover:bg-blood">▶ Auf YouTube</a>
+        <a href="#songs" class="border-2 border-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] transition hover:rotate-2 hover:bg-acid">Die Songs ↓</a>
+      </div>
+
+      <!-- Premieren-Sticker -->
+      <a href={watch(premiere.yt)} target="_blank" rel="noopener" data-sticker
+         class="absolute right-[4vw] top-[14vh] hidden h-52 w-52 rotate-12 flex-col items-center justify-center rounded-full bg-acid p-6 text-center shadow-[6px_6px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:h-64 lg:w-64">
+        <span class="font-mono text-[11px] uppercase tracking-[.2em]">Premiere</span>
+        <span class="font-black text-xl leading-none lg:text-2xl">{premiere.title}</span>
+        <span class="mt-2 font-mono text-sm font-bold" data-countdown={premiere.at}>28.12. · 00:00</span>
+      </a>
+    </section>
+
+    <!-- Laufbänder, gekreuzt -->
+    <div class="relative z-10 -mt-6 mb-10 select-none overflow-hidden py-4" aria-hidden="true">
+      <div class="-mx-4 -rotate-2 overflow-hidden border-y-2 border-ink bg-acid py-2">
+        <div class="belt-track" data-marquee>
+          {[0, 1].map(() => beltA.concat(beltA).map((t) => <span class="whitespace-nowrap px-6 font-black text-3xl md:text-5xl">{t} <span class="text-blood">✶</span></span>))}
+        </div>
+      </div>
+      <div class="-mx-4 -mt-3 rotate-1 overflow-hidden bg-ink py-2 text-paper">
+        <div class="belt-track" data-marquee="rev">
+          {[0, 1].map(() => beltB.concat(beltB).map((t) => <span class="whitespace-nowrap px-6 font-mono text-lg uppercase tracking-[.2em] md:text-2xl">{t} ///</span>))}
+        </div>
+      </div>
+    </div>
+
+    <!-- SONGS -->
+    <section id="songs" class="px-5 py-20 md:px-10 md:py-28">
+      <div class="mb-12 flex items-end justify-between gap-6" data-reveal>
+        <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]">Setlist</h2>
+        <span class="stamp text-sm md:text-base">Seite A</span>
+      </div>
+      <ol class="border-t-2 border-ink">
+        {songs.map((s) => (
+          <li data-reveal>
+            <a href={watch(s.yt)} target="_blank" rel="noopener" data-peek={thumb(s.yt)}
+               class="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[5rem_1fr_auto] md:px-3">
+              <span class="font-mono text-sm text-blood">{s.nr}</span>
+              <span>
+                <span class="inline-block max-w-full font-black text-[clamp(28px,6vw,84px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.title}</span>
+                {s.tag && <span class="ml-3 inline-block -rotate-3 bg-acid px-2 py-0.5 align-middle font-mono text-xs font-bold uppercase tracking-widest text-ink">{s.tag}</span>}
+                <span class="mt-2 block max-w-[60ch] text-base opacity-70">{s.text}</span>
+              </span>
+              <span class="col-start-2 mt-2 font-mono text-sm md:col-start-3 md:mt-0">{s.info} ↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="peek" aria-hidden="true"><div class="xerox h-full w-full border-4 border-ink shadow-[8px_8px_0_#0e0e0e]"><img alt="" /></div></div>
+
+    <Torn top="paper" bottom="ink" seed={3} />
+
+    <!-- VIDEOS -->
+    <section id="videos" class="bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
+      <div class="mb-14 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]">Kino<span class="text-acid">.</span></h2>
+        <p class="max-w-[34ch] font-mono text-sm opacity-70">Klick aufs Bild, das Video läuft direkt hier.</p>
+      </div>
+      <div class="grid gap-x-8 gap-y-16 sm:grid-cols-2">
+        {songs.map((s, i) => (
+          <figure class="relative min-w-0" data-card style={`--tilt:${tilts[i % tilts.length]}deg`}>
+            <span class="tape -top-3 left-6 -rotate-6"></span>
+            <span class="tape -top-2 right-8 rotate-6"></span>
+            <button type="button" data-play={s.yt} data-title={s.title}
+                    class="group block w-full cursor-pointer text-left" aria-label={`Video ${s.title} abspielen`}>
+              <span class="xerox block aspect-video border-4 border-paper">
+                <img src={thumb(s.yt)} alt="" loading="lazy" width="480" height="360" />
+                <span class="absolute inset-0 z-[1] grid place-items-center">
+                  <span class="grid h-20 w-20 place-items-center rounded-full bg-acid text-3xl text-ink transition group-hover:scale-110">▶</span>
+                </span>
+              </span>
+              <span class="mt-4 flex items-baseline justify-between gap-4">
+                <span class="min-w-0 font-black text-[clamp(24px,3.2vw,44px)] uppercase leading-none [overflow-wrap:anywhere]">{s.title}</span>
+                <span class="font-mono text-xs uppercase tracking-widest opacity-60">{s.info}</span>
+              </span>
+            </button>
+          </figure>
+        ))}
+      </div>
+      <div class="mt-20 text-center" data-reveal>
+        <a href={youtube} target="_blank" rel="noopener" class="inline-block bg-acid px-7 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-ink transition hover:-rotate-2 hover:bg-blood hover:text-paper">Kanal abonnieren ↗</a>
+      </div>
+    </section>
+
+    <!-- ZITAT -->
+    <section class="bg-ink px-5 pb-28 pt-10 text-paper md:px-10 md:pb-40">
+      <blockquote class="mx-auto max-w-6xl font-black text-[clamp(44px,10vw,170px)] uppercase leading-[.9]" data-quote>
+        „{quote.map((w, i) => <span class={w === 'MAUF' ? 'text-acid' : ''} data-word>{w}{i < quote.length - 1 ? ' ' : ''}</span>)}“
+      </blockquote>
+      <p class="mx-auto mt-8 max-w-6xl font-mono text-sm uppercase tracking-[.2em] opacity-60">Stuard, im Streit um den Songtitel</p>
+    </section>
+
+    <Torn top="ink" bottom="paper" seed={9} />
+
+    <!-- BAND -->
+    <section id="band" class="px-5 py-20 md:px-10 md:py-28">
+      <h2 class="mb-14 font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.9]" data-reveal>Zwei Leute,<br /><span class="bg-ink px-3 text-paper">ein Name</span></h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        {members.map((m) => (
+          <article class="relative border-4 border-ink bg-[#f4f1e8] p-6 pb-20 shadow-[10px_10px_0_#0e0e0e] md:p-8 md:pb-24" data-card style={`--tilt:${m.tilt}deg`}>
+            <p class="font-mono text-xs uppercase tracking-[.25em]">Steckbrief</p>
+            <h3 class="mt-2 font-black text-[clamp(56px,8vw,110px)] leading-none">{m.name}</h3>
+            <dl class="mt-6 grid grid-cols-[6rem_1fr] gap-y-3 border-t-2 border-dashed border-ink pt-5 text-lg">
+              {m.rows.map(([k, v]) => (<><dt class="pt-1 font-mono text-xs uppercase tracking-widest opacity-60">{k}</dt><dd>{v}</dd></>))}
+            </dl>
+            <span class="stamp absolute bottom-6 right-6 text-lg" data-stamp>{m.stamp}</span>
+          </article>
+        ))}
+      </div>
+      <div class="mt-16 flex flex-wrap items-center gap-3 font-mono text-sm uppercase tracking-[.15em]" data-reveal>
+        <span class="bg-ink px-3 py-2 text-paper">Herkunft Baden</span><span>→</span>
+        <span class="bg-acid px-3 py-2">Proben in Wien</span><span>→</span>
+        <span class="border-2 border-ink px-3 py-2">Aufnahmen Wiener Neudorf</span>
+      </div>
+      <p class="mt-8 max-w-[62ch] text-lg" data-reveal>Live gibt es gerade keine Auftritte. Die beiden holen alte Songs aus der Schublade und bauen neue Videos dazu.</p>
+    </section>
+
+    <Torn top="paper" bottom="acid" seed={5} />
+
+    <!-- LINKS -->
+    <section id="links" class="bg-acid px-5 py-20 md:px-10 md:py-28">
+      <h2 class="mb-10 font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]" data-reveal>Folgen</h2>
+      <ul class="border-t-2 border-ink">
+        {links.map((l) => (
+          <li data-reveal>
+            {l.href ? (
+              <a href={l.href} target="_blank" rel="noopener" class="flex items-baseline justify-between gap-4 border-b-2 border-ink px-1 py-5 transition-all hover:bg-ink hover:pl-5 hover:text-acid">
+                <span class="font-black text-[clamp(32px,6vw,80px)] uppercase leading-none">{l.name}</span>
+                <span class="font-mono text-xs uppercase tracking-widest">{l.sub} ↗</span>
+              </a>
+            ) : (
+              <div class="flex items-baseline justify-between gap-4 border-b-2 border-ink px-1 py-5 opacity-40">
+                <span class="font-black text-[clamp(32px,6vw,80px)] uppercase leading-none line-through decoration-4">{l.name}</span>
+                <span class="font-mono text-xs uppercase tracking-widest">{l.sub}</span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <Torn top="acid" bottom="ink" seed={2} />
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
+      <h2 class="font-black text-[clamp(48px,10vw,150px)] uppercase leading-[.85]" data-reveal>Schreib<br /><span class="text-blood">uns.</span></h2>
+      <p class="mt-8 max-w-[44ch] text-lg" data-reveal>Für Anfragen, Auftritte und Presse.</p>
+      <div class="mt-6 inline-block border-2 border-dashed border-paper/60 px-5 py-4 font-mono text-sm opacity-80" data-reveal>
+        <b class="text-acid">Platzhalter:</b> hier kommt eure E-Mail-Adresse hin.
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink px-5 pb-16 pt-6 font-mono text-sm text-paper/70 md:px-10">
+    <div class="border-t border-paper/20 pt-8">
+      <h4 class="mb-3 text-xs uppercase tracking-[.25em] text-paper">Impressum</h4>
+      <div class="max-w-[60ch] border-2 border-dashed border-paper/40 px-4 py-3">
+        <b class="text-acid">Platzhalter:</b> Name, Anschrift und Kontakt der verantwortlichen Person eintragen. Bitte vor dem Online-Gang prüfen, was in Österreich nötig ist.
+      </div>
+      <p class="mt-8">© 2026 WIR NENNEN UNS</p>
+    </div>
+  </footer>
+
+  <!-- Video-Player -->
+  <dialog id="player" class="m-auto w-[min(94vw,1100px)] bg-transparent p-0 text-paper" aria-label="Video">
+    <div class="mb-3 flex items-center justify-between">
+      <span class="font-black text-2xl uppercase" data-player-title></span>
+      <button type="button" data-close class="bg-acid px-4 py-2 font-mono text-sm font-bold uppercase tracking-widest text-ink hover:bg-blood hover:text-paper">Schließen ✕</button>
+    </div>
+    <div class="aspect-video w-full border-4 border-paper bg-ink" data-frame></div>
+  </dialog>
+</Layout>
