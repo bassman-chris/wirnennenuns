@@ -54,7 +54,7 @@ export const songs: Song[] = [
     yt: 'QiUvZnbwnck',
     smart: smart('9008798751587'),
     info: '4:05',
-    text: 'Eine Neuinterpretation. Das Stück wurde ursprünglich schon 1999 aufgeführt.',
+    text: 'Hier hat alles angefangen: 1999 beim ersten Auftritt im Ayers Rock gespielt, 27 Jahre später neu interpretiert.',
   },
 ];
 

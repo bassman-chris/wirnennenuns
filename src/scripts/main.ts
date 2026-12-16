@@ -91,7 +91,7 @@ if (!reduce) {
     typeEl.append(span);
     const st = { n: 0 };
     intro.to(st, {
-      n: full.length, duration: full.length * 0.028, ease: 'none',
+      n: full.length, duration: Math.min(full.length * 0.028, 4), ease: 'none',
       onUpdate: () => { span.textContent = full.slice(0, Math.round(st.n)) + (st.n < full.length ? '▌' : ''); },
     }, 0.8);
   }
