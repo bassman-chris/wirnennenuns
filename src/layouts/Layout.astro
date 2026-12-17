@@ -9,7 +9,7 @@ import '../styles/global.css';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = 'WIR NENNEN UNS';
 const description = 'Was 1999 aus Jugend, Rebellion, Anarchie und leichtsinnigem Wahn begann, beginnt 27 Jahre später von vorn. WIR NENNEN UNS ist ein eigensinniges Projekt, das es eigentlich gar nicht geben dürfte. Es gibt es trotzdem, mehr als je zuvor. Ein Gedanke, ein Werdegang, ein kleines Wunder.';
-const ogImage = 'https://i.ytimg.com/vi/3YUTvivUr2c/hqdefault.jpg';
+const ogImage = 'https://wirnennenuns.at/img/og-image.jpg';
 ---
 
 <!doctype html>
@@ -24,7 +24,12 @@ const ogImage = 'https://i.ytimg.com/vi/3YUTvivUr2c/hqdefault.jpg';
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://wirnennenuns.at/" />
+    <meta property="og:site_name" content="WIR NENNEN UNS" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WIR NENNEN UNS in Erpresserbrief-Buchstaben auf weißem Hintergrund" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
   </head>
