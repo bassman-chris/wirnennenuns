@@ -2,11 +2,10 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages: https://bassman-chris.github.io/wirnennenuns
-// Mit eigener Domain (wirnennenuns.at) später: site auf die Domain setzen und base entfernen.
+// GitHub Pages mit eigener Domain https://wirnennenuns.at (DNS bei World4You).
 export default defineConfig({
-  site: 'https://bassman-chris.github.io',
-  base: '/wirnennenuns',
+  site: 'https://wirnennenuns.at',
+  base: '/',
   vite: {
     plugins: [tailwindcss()],
   },

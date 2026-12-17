@@ -1,6 +1,6 @@
 # WIR NENNEN UNS
 
-Homepage der Band. Live: https://bassman-chris.github.io/wirnennenuns
+Homepage der Band. Live: https://wirnennenuns.at
 
 Gebaut mit [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [GSAP](https://gsap.com) und [Lenis](https://lenis.darkroom.engineering).
 Look: Kopierladen-Flyer. Papier, Erpresserbrief-Buchstaben, Klebeband, Stempel, Rasterpunkte.
