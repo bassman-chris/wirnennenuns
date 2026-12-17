@@ -10,8 +10,8 @@ const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', '
 const tilts = [-3.5, 2.5, -1.5, 3];
 const quote = 'Wieso? MAUF passt eh!'.split(' ');
 const members = [
-  { name: 'CHRIS', rows: [['Macht', 'Musik, Text, Videoschnitt'], ['Studio', 'ChrisRecords']], stamp: 'ChrisRecords', tilt: -1.5 },
-  { name: 'STUARD', rows: [['Macht', 'Vocals, Lyrics'], ['Label', '34TO7RECORDS']], stamp: '34TO7', tilt: 1.5 },
+  { name: 'CHRIS', rows: [['Spielt', 'Schlagzeug, Gitarre, Bass'], ['Und mal', 'Maultrommel, Didgeridoo'], ['Macht', 'Musik, Texte, Aufnahme, Mix, Master, Video'], ['Studio', 'ChrisRecords']], stamp: 'ChrisRecords', tilt: -1.5 },
+  { name: 'STUARD', rows: [['Singt', 'Gesang, Sprechgesang'], ['Macht', 'Texte'], ['Label', '34TO7RECORDS']], stamp: '34TO7', tilt: 1.5 },
 ];
 ---
 
@@ -254,6 +254,7 @@ const members = [
           </article>
         ))}
       </div>
+      <p class="mt-12 max-w-[60ch] text-lg" data-reveal>Ab und zu holen wir uns Musiker dazu. Wer mitspielt, steht beim jeweiligen Song.</p>
       <div class="mt-16 flex flex-wrap items-center gap-3 font-mono text-sm uppercase tracking-[.15em]" data-reveal>
         <span class="bg-ink px-3 py-2 text-paper">Herkunft Baden</span><span>→</span>
         <span class="bg-acid px-3 py-2">Proben in Wien</span><span>→</span>
