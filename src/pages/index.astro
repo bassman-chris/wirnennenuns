@@ -100,7 +100,7 @@ const members = [
                 <a href={s.smart ?? watch(s.yt)} target="_blank" rel="noopener" aria-label={s.smart ? `${s.title} hören auf Spotify, iTunes und mehr` : `${s.title} Premiere auf YouTube`} class="after:absolute after:inset-0"><span class="inline-block max-w-full font-black text-[clamp(24px,5vw,80px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.display ?? s.title}</span></a>
                 {s.tag && <span class="ml-3 inline-block -rotate-3 bg-acid px-2 py-0.5 align-middle font-mono text-xs font-bold uppercase tracking-widest text-ink">{s.tag}</span>}
                 <span class="mt-2 block max-w-[60ch] text-base opacity-70">{s.text}</span>
-                {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}{s.sc && <> · <a href={s.sc} target="_blank" rel="noopener" aria-label={`${s.title} auf SoundCloud`} class="relative z-10 underline decoration-2 underline-offset-2 hover:text-paper">SoundCloud ↗</a></>}</span>}
+                {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}{s.sc && <> · <a href={s.sc} target="_blank" rel="noopener" aria-label={`${s.title} auf SoundCloud`} class="relative z-10 decoration-2 underline-offset-2 hover:underline">SoundCloud</a></>}</span>}
               </span>
               <span class="col-start-2 mt-3 md:col-start-3 md:mt-0">
                 {s.smart
