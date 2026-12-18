@@ -5,6 +5,17 @@ const smart = (ean: string) => `https://smartlinks.artistcamp.com/${ean}/`;
 
 export const services = ['Spotify', 'iTunes', 'Amazon', 'Deezer', 'Tidal', 'YouTube Music'];
 
+// Künstlerseiten mit allen Songs, dazu der YouTube-Kanal (Logo-Leiste oben). icon = Schlüssel in icons.ts.
+export const streaming: { name: string; icon: string; href: string }[] = [
+  { name: 'Spotify', icon: 'spotify', href: 'https://open.spotify.com/artist/6vElxctzr4IaeUYe3SUqMR' },
+  { name: 'Apple Music', icon: 'applemusic', href: 'https://music.apple.com/at/artist/wir-nennen-uns/1881683492' },
+  { name: 'YouTube Music', icon: 'youtubemusic', href: 'https://music.youtube.com/channel/UCRhOTxk-hJRGfJie38FboYA' },
+  { name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@wirnennenuns' },
+  { name: 'Amazon Music', icon: 'amazonmusic', href: 'https://www.amazon.de/music/player/artists/B0GQW23CS3/wir-nennen-uns' },
+  { name: 'Deezer', icon: 'deezer', href: 'https://www.deezer.com/artist/376956681' },
+  { name: 'Tidal', icon: 'tidal', href: 'https://tidal.com/artist/75307149' },
+];
+
 export type Song = {
   nr: string;
   title: string;
