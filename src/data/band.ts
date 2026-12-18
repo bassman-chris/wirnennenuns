@@ -26,6 +26,7 @@ export type Song = {
   tag?: string;
   premiere?: boolean;
   smart?: string; // Smartlink zu allen Streaming-Diensten (Artistcamp)
+  sc?: string; // SoundCloud-Track (nicht im Smartlink)
   text: string;
 };
 
@@ -46,6 +47,7 @@ export const songs: Song[] = [
     tag: 'Single',
     yt: 'D2hh5c03bO8',
     smart: smart('9008798776023'),
+    sc: 'https://soundcloud.com/wirnennenuns/rip-rest-in-peace',
     info: '3:57',
     text: 'Erschienen im August 2026.',
   },
@@ -55,6 +57,7 @@ export const songs: Song[] = [
     tag: 'Single',
     yt: '3YUTvivUr2c',
     smart: smart('9008798776009'),
+    sc: 'https://soundcloud.com/wirnennenuns/mauf',
     info: '5:31',
     text: 'Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
   },
@@ -65,6 +68,7 @@ export const songs: Song[] = [
     display: 'GEDANKEN\u00ADWERDEGANG',
     yt: 'QiUvZnbwnck',
     smart: smart('9008798751587'),
+    sc: 'https://soundcloud.com/wirnennenuns/gedankenwerdegang',
     info: '4:05',
     text: 'Hier hat alles angefangen: 1999 beim ersten Auftritt im Ayers Rock gespielt, 27 Jahre später neu interpretiert.',
   },

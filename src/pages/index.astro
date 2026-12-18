@@ -93,21 +93,21 @@ const members = [
       <ol class="border-t-2 border-ink">
         {songs.map((s) => (
           <li data-reveal>
-            <a href={s.smart ?? watch(s.yt)} target="_blank" rel="noopener" data-peek={thumb(s.yt)} aria-label={s.smart ? `${s.title} hören auf Spotify, iTunes und mehr` : `${s.title} Premiere auf YouTube`}
-               class="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[5rem_1fr_auto] md:px-3">
+            <div data-peek={thumb(s.yt)}
+               class="group relative grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[5rem_1fr_auto] md:px-3">
               <span class="font-mono text-sm text-blood">{s.nr}</span>
               <span>
-                <span class="inline-block max-w-full font-black text-[clamp(24px,5vw,80px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.display ?? s.title}</span>
+                <a href={s.smart ?? watch(s.yt)} target="_blank" rel="noopener" aria-label={s.smart ? `${s.title} hören auf Spotify, iTunes und mehr` : `${s.title} Premiere auf YouTube`} class="after:absolute after:inset-0"><span class="inline-block max-w-full font-black text-[clamp(24px,5vw,80px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.display ?? s.title}</span></a>
                 {s.tag && <span class="ml-3 inline-block -rotate-3 bg-acid px-2 py-0.5 align-middle font-mono text-xs font-bold uppercase tracking-widest text-ink">{s.tag}</span>}
                 <span class="mt-2 block max-w-[60ch] text-base opacity-70">{s.text}</span>
-                {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}</span>}
+                {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}{s.sc && <> · <a href={s.sc} target="_blank" rel="noopener" aria-label={`${s.title} auf SoundCloud`} class="relative z-10 underline decoration-2 underline-offset-2 hover:text-paper">SoundCloud ↗</a></>}</span>}
               </span>
               <span class="col-start-2 mt-3 md:col-start-3 md:mt-0">
                 {s.smart
                   ? <span class="inline-block -rotate-2 bg-ink px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[.15em] text-paper transition group-hover:bg-acid group-hover:text-ink">▶ Hören</span>
                   : <span class="font-mono text-sm">{s.info} ↗</span>}
               </span>
-            </a>
+            </div>
           </li>
         ))}
       </ol>
