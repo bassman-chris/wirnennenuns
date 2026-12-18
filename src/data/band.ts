@@ -14,6 +14,7 @@ export const streaming: { name: string; icon: string; href: string }[] = [
   { name: 'Amazon Music', icon: 'amazonmusic', href: 'https://www.amazon.de/music/player/artists/B0GQW23CS3/wir-nennen-uns' },
   { name: 'Deezer', icon: 'deezer', href: 'https://www.deezer.com/artist/376956681' },
   { name: 'Tidal', icon: 'tidal', href: 'https://tidal.com/artist/75307149' },
+  { name: 'SoundCloud', icon: 'soundcloud', href: 'https://soundcloud.com/wirnennenuns' },
 ];
 
 export type Song = {
