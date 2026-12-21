@@ -1,0 +1,130 @@
+---
+// Presse-Seite für Radios und Redaktionen. Nicht im Menü, Link unten auf der Startseite und in den Promo-Mails.
+import Layout from '../layouts/Layout.astro';
+import Ransom from '../components/Ransom.astro';
+import { email, labelEmail, youtube, interview, thumb, watch } from '../data/band';
+import { tracks, zip, wavFolder, credits, facts, photos } from '../data/presse';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const p = (f: string) => (f.startsWith('http') ? f : `${base}presse/${f}`);
+const btn = 'inline-block border-2 border-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-[.15em] transition hover:-rotate-2 hover:bg-acid';
+const off = 'inline-block border-2 border-dashed border-ink/40 px-4 py-2 font-mono text-xs uppercase tracking-[.15em] text-ink/50';
+---
+
+<Layout title="Presse · WIR NENNEN UNS" path="/presse" noindex>
+  <header class="flex items-center justify-between border-b-2 border-ink px-5 py-3 md:px-10">
+    <a href={base} class="font-black text-lg tracking-tight">W.N.U.</a>
+    <a href={base} class="font-mono text-xs uppercase tracking-[.18em] hover:line-through">← Zur Homepage</a>
+  </header>
+
+  <main>
+    <!-- Kopf -->
+    <section class="px-5 pb-14 pt-14 md:px-10 md:pt-20">
+      <p class="mb-6 font-mono text-xs uppercase tracking-[.25em]">Presse · Radio · Redaktion</p>
+      <h1 class="text-[clamp(44px,10vw,150px)] leading-[.95]"><Ransom text="WIR NENNEN UNS" seed={11} /></h1>
+      <p class="mt-10 max-w-[56ch] text-[clamp(17px,1.8vw,23px)] leading-snug">
+        Danke fürs Reinhören. Hier ist alles, was ihr zum Spielen und Schreiben braucht: die Songs zum Anhören und Laden, Cover, Fotos und Infos. Alle Songs dürfen gespielt werden.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {zip
+          ? <a href={zip} class="border-2 border-ink bg-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-paper transition hover:-rotate-2 hover:bg-blood">↓ Alles als ZIP</a>
+          : null}
+        {wavFolder && <a href={wavFolder} target="_blank" rel="noopener" class="border-2 border-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] transition hover:-rotate-2 hover:bg-acid">↓ Alle WAVs (Dropbox)</a>}
+        <a href="#songs" class="border-2 border-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] transition hover:rotate-2 hover:bg-acid">Die Songs ↓</a>
+      </div>
+    </section>
+
+    <!-- Info -->
+    <section class="grid gap-12 border-t-2 border-ink px-5 py-16 md:grid-cols-[1.4fr_1fr] md:px-10">
+      <div>
+        <h2 class="mb-6 font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Über uns</h2>
+        <p class="max-w-[60ch] text-lg leading-relaxed">
+          Was 1999 aus Jugend, Rebellion, Anarchie und leichtsinnigem Wahn begann, beginnt 27 Jahre später von vorn. WIR NENNEN UNS ist ein eigensinniges Projekt, das es eigentlich gar nicht geben dürfte. Es gibt es trotzdem, mehr als je zuvor. Ein Gedanke, ein Werdegang, ein kleines Wunder.
+        </p>
+        <p class="mt-5 max-w-[60ch] leading-relaxed opacity-80">
+          WIR NENNEN UNS kommt aus Baden bei Wien. Nach fünf Proben in den Black Lagoon Studios in Wien spielt die Band am 18. Dezember 1999 ihren ersten und bis heute einzigen Auftritt: „Das Wirrspiel“ im Ayers Rock in Baden. Danach verschwinden die Songs in der Schublade.
+        </p>
+        <p class="mt-5 max-w-[60ch] leading-relaxed opacity-80">
+          27 Jahre später holen Chris und Stuard sie wieder heraus. Chris spielt Schlagzeug, Gitarre und Bass, nimmt im eigenen Studio ChrisRecords in Winzendorf auf, mischt, mastert und schneidet die Videos. Stuard singt, übernimmt den Sprechgesang und bringt die Songs über sein Label 34TO7RECORDS heraus. 2026 erscheinen GEDANKENWERDEGANG, MAUF und REST IN PEACE, am 28. Dezember folgt HALT MICH FEST. Zu jeder Single gibt es ein Video.
+        </p>
+        <p class="mt-5 font-mono text-sm">Interview: <a href={interview} target="_blank" rel="noopener" class="underline decoration-2 underline-offset-4 hover:text-blood">indiecharts.at, „MAUF passt eh“ ↗</a></p>
+      </div>
+      <dl class="self-start border-2 border-ink bg-paper-2 p-6 font-mono text-sm shadow-[6px_6px_0_#0e0e0e]">
+        {facts.map(([k, v]) => (
+          <div class="border-b border-ink/20 py-3 first:pt-0 last:border-0 last:pb-0">
+            <dt class="text-[11px] uppercase tracking-[.2em] opacity-60">{k}</dt>
+            <dd class="mt-1">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Songs -->
+    <section id="songs" class="border-t-2 border-ink px-5 py-16 md:px-10">
+      <h2 class="mb-10 font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Songs</h2>
+      <ol class="grid gap-10">
+        {tracks.map((t) => (
+          <li class="grid gap-6 border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#0e0e0e] md:grid-cols-[220px_1fr] md:p-6">
+            <div class="aspect-square w-full max-w-[260px] overflow-hidden border-2 border-ink bg-ink">
+              <img src={t.coverWeb ? p(t.coverWeb) : thumb(t.yt)} alt={`Cover ${t.title}`} loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div>
+              <h3 class="font-black text-[clamp(26px,4vw,48px)] uppercase leading-none [overflow-wrap:anywhere]">{t.display ?? t.title}</h3>
+              <p class="mt-3 font-mono text-xs uppercase tracking-[.15em]">
+                Erschienen {t.released}{t.length && <> · {t.length}</>}{t.isrc && <> · ISRC {t.isrc}</>}
+                {t.explicit && <span class="ml-2 inline-block bg-blood px-1.5 py-0.5 text-paper">Explicit</span>}
+              </p>
+              <p class="mt-3 max-w-[60ch] opacity-80">{t.note}</p>
+              {t.mp3 && <audio controls preload="none" src={p(t.mp3)} class="mt-4 w-full max-w-[520px]"></audio>}
+              <div class="mt-5 flex flex-wrap gap-2">
+                {t.mp3 ? <a href={p(t.mp3)} download class={btn}>↓ MP3</a> : <span class={off}>MP3 folgt</span>}
+                {t.wav ? <a href={t.wav} class={btn}>↓ WAV</a> : <span class={off}>WAV folgt</span>}
+                {t.cover && <a href={p(t.cover)} download class={btn}>↓ Cover</a>}
+                {t.smart && <a href={t.smart} target="_blank" rel="noopener" class={btn}>▶ Spotify &amp; Co.</a>}
+                <a href={watch(t.yt)} target="_blank" rel="noopener" class={btn}>▶ Video</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-[70ch] font-mono text-xs leading-relaxed opacity-70">MP3 in 320 kbps mit Titel, Interpret, ISRC und Cover. WAV in Studioqualität. Cover als JPG in voller Größe.</p>
+    </section>
+
+    <!-- Credits -->
+    <section class="border-t-2 border-ink px-5 py-16 md:px-10">
+      <h2 class="mb-8 font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Credits</h2>
+      <dl class="grid max-w-[900px] gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
+        {credits.map(([k, v]) => (<><dt class="font-mono text-xs uppercase tracking-[.2em] opacity-60 sm:pt-1">{k}</dt><dd class="text-lg">{v}</dd></>))}
+      </dl>
+    </section>
+
+    <!-- Fotos -->
+    <section class="border-t-2 border-ink px-5 py-16 md:px-10">
+      <h2 class="mb-8 font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Fotos</h2>
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {photos.map((f) => (
+          <li>
+            <a href={`${base}${f.src}`} download class="group block">
+              <div class="aspect-[4/3] overflow-hidden border-2 border-ink bg-ink"><img src={`${base}${f.src}`} alt={f.label} loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105" /></div>
+              <p class="mt-3 font-mono text-xs uppercase tracking-[.12em]">↓ {f.label}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 font-mono text-xs opacity-70">Aktuelle Bandfotos folgen. Fotos frei für Berichte über die Band.</p>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="bg-ink px-5 py-16 text-paper md:px-10">
+      <h2 class="font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Kontakt</h2>
+      <p class="mt-6 max-w-[50ch] text-lg">Fragen, Interviews, andere Formate: schreibt uns, wir antworten schnell.</p>
+      <a href={`mailto:${email}`} class="mt-6 inline-block max-w-full -rotate-1 bg-acid px-5 py-4 font-black text-[clamp(16px,3.4vw,40px)] lowercase leading-none text-ink shadow-[6px_6px_0_#ff2d55] transition [overflow-wrap:anywhere] hover:rotate-0">{email} ↗</a>
+      <p class="mt-8 font-mono text-sm">Label 34TO7RECORDS · <a href={`mailto:${labelEmail}`} class="underline decoration-paper/40 underline-offset-4 hover:text-acid">{labelEmail}</a></p>
+      <p class="mt-2 font-mono text-sm">Videos · <a href={youtube} target="_blank" rel="noopener" class="underline decoration-paper/40 underline-offset-4 hover:text-acid">youtube.com/@wirnennenuns</a></p>
+    </section>
+  </main>
+
+  <footer class="bg-ink px-5 pb-12 pt-6 font-mono text-sm text-paper/70 md:px-10">
+    <p class="border-t border-paper/20 pt-8">© 2026 WIR NENNEN UNS · <a href={`${base}#impressum`} class="hover:text-acid">Impressum</a> · <a href={`${base}#datenschutz`} class="hover:text-acid">Datenschutz</a> · <a href={base} class="hover:text-acid">Homepage</a></p>
+  </footer>
+</Layout>

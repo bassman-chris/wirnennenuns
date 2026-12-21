@@ -7,7 +7,9 @@ import '@fontsource/space-mono/700.css';
 import '../styles/global.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const title = 'WIR NENNEN UNS';
+// Unterseiten (z. B. /presse) setzen eigenen Titel, Pfad und noindex.
+interface Props { title?: string; path?: string; noindex?: boolean }
+const { title = 'WIR NENNEN UNS', path = '/', noindex = false } = Astro.props;
 const description = 'Was 1999 aus Jugend, Rebellion, Anarchie und leichtsinnigem Wahn begann, beginnt 27 Jahre später von vorn. WIR NENNEN UNS ist ein eigensinniges Projekt, das es eigentlich gar nicht geben dürfte. Es gibt es trotzdem, mehr als je zuvor. Ein Gedanke, ein Werdegang, ein kleines Wunder.';
 const ogImage = 'https://wirnennenuns.at/img/og-image.jpg';
 ---
@@ -24,7 +26,8 @@ const ogImage = 'https://wirnennenuns.at/img/og-image.jpg';
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://wirnennenuns.at/" />
+    <meta property="og:url" content={`https://wirnennenuns.at${path}`} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content="WIR NENNEN UNS" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />

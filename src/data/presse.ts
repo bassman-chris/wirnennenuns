@@ -1,0 +1,103 @@
+// Presse-Seite /presse: alles, was Radios und Redaktionen brauchen.
+// Downloads, die noch fehlen, einfach leer lassen. Die Seite zeigt dann "folgt".
+// Dropbox-Links: beim Teilen-Link am Ende ?dl=1 statt ?dl=0, dann lädt er direkt herunter.
+
+export type PressTrack = {
+  title: string;
+  display?: string;
+  released: string; // Erscheinungsdatum
+  length: string;
+  isrc?: string;
+  ean?: string;
+  explicit?: boolean;
+  cover?: string; // Pfad unter public/presse
+  coverWeb?: string;
+  yt: string;
+  smart?: string;
+  mp3?: string; // Pfad unter public/presse oder Link
+  wav?: string; // Dropbox-Link
+  note: string;
+};
+
+export const tracks: PressTrack[] = [
+  {
+    title: 'HALT MICH FEST',
+    released: '28.12.2026',
+    length: '5:13',
+    cover: 'cover-halt-mich-fest.jpg',
+    coverWeb: 'cover-halt-mich-fest-700.jpg',
+    mp3: 'WIR-NENNEN-UNS-HALT-MICH-FEST.mp3',
+    wav: 'https://www.dropbox.com/scl/fi/o747hvq0zxcwuxjjxwn99/WIR-NENNEN-UNS-HALT-MICH-FEST.wav?rlkey=0oh3singdkk8h9zqrsw5ieu1e&dl=1',
+    yt: 'XFFq8LqOdJY',
+    note: 'Die neue Single. Das Video hat am 28.12.2026 um Mitternacht Premiere auf YouTube, am selben Tag erscheint der Song auf allen Diensten.',
+  },
+  {
+    title: 'REST IN PEACE',
+    released: '15.08.2026',
+    length: '3:55',
+    isrc: 'ATQ122615826',
+    ean: '9008798776023',
+    cover: 'cover-rest-in-peace.jpg',
+    coverWeb: 'cover-rest-in-peace-700.jpg',
+    mp3: 'WIR-NENNEN-UNS-REST-IN-PEACE.mp3',
+    wav: 'https://www.dropbox.com/scl/fi/mlhbsztjx8vqwkyw6c9y1/WIR-NENNEN-UNS-REST-IN-PEACE.wav?rlkey=n0kqosv0wlfve5c5ljyc8yegx&dl=1',
+    yt: 'D2hh5c03bO8',
+    smart: 'https://smartlinks.artistcamp.com/9008798776023/',
+    note: 'Auf den Diensten als „Rip (Rest in Peace)“.',
+  },
+  {
+    title: 'MAUF',
+    released: '01.08.2026',
+    length: '5:25',
+    isrc: 'ATQ122601826',
+    ean: '9008798776009',
+    explicit: true,
+    cover: 'cover-mauf.jpg',
+    coverWeb: 'cover-mauf-700.jpg',
+    wav: 'https://www.dropbox.com/scl/fi/sjintxbo2xo1mbcoyex3i/WIR-NENNEN-UNS-MAUF.wav?rlkey=v28fztmaqrkn9bkllmjs0pfjn&dl=1',
+    mp3: 'WIR-NENNEN-UNS-MAUF.mp3',
+    yt: '3YUTvivUr2c',
+    smart: 'https://smartlinks.artistcamp.com/9008798776009/',
+    note: '„Wieso? MAUF passt eh!“ Auf den Diensten als Explicit markiert.',
+  },
+  {
+    title: 'GEDANKENWERDEGANG',
+    display: 'GEDANKEN\u00ADWERDEGANG',
+    released: '11.04.2026',
+    length: '4:04',
+    isrc: 'ATQ122611426',
+    ean: '9008798751587',
+    cover: 'cover-gedankenwerdegang.jpg',
+    coverWeb: 'cover-gedankenwerdegang-700.jpg',
+    wav: 'https://www.dropbox.com/scl/fi/y685gq241y16mv6eio9fq/WIR-NENNEN-UNS-GEDANKENWERDEGANG.wav?rlkey=5w29p53jvkssr3k5jsynyl7sj&dl=1',
+    mp3: 'WIR-NENNEN-UNS-GEDANKENWERDEGANG.mp3',
+    yt: 'QiUvZnbwnck',
+    smart: 'https://smartlinks.artistcamp.com/9008798751587/',
+    note: 'Der Anfang: 1999 beim einzigen Auftritt im Ayers Rock in Baden gespielt, 27 Jahre später neu aufgenommen.',
+  },
+];
+
+// Dropbox-Ordner mit den WAV-Dateien (dl=0: Ordner ansehen, dl=1: alles als ZIP laden)
+export const wavFolder = 'https://www.dropbox.com/scl/fo/id8m2nttmzxnw536hvw08/AJJw0BVXbHES3txrccc1bvg?rlkey=vfh7rb94gwm7hw3fhngren8al&dl=0';
+
+// Alles auf einmal (Songs, Cover, Fotos, Infotext) als ZIP, Dropbox-Link
+export const zip = '';
+
+export const credits = [
+  ['Chris', 'Schlagzeug, Gitarre, Bass, Musik, Texte, Aufnahme, Mix, Master, Video'],
+  ['Stuard', 'Gesang, Sprechgesang, Texte'],
+  ['Studio', 'ChrisRecords, Winzendorf (früher Wiener Neudorf)'],
+  ['Label', '34TO7RECORDS'],
+];
+
+export const facts = [
+  ['Herkunft', 'Baden bei Wien, Niederösterreich'],
+  ['Stil', 'Indie, Alternative, Post-Punk, deutschsprachig, Sprechgesang'],
+  ['Seit', '1999, neu gestartet 2026'],
+  ['Releases', '4 Singles mit Video, 2026'],
+];
+
+export const photos = [
+  { src: 'img/foto-1999.jpg', label: 'Foto 1999, nach den Proben in Wien' },
+  { src: 'img/flyer-1999.jpg', label: 'Flyer vom Auftritt 18.12.1999, Ayers Rock Baden' },
+];
