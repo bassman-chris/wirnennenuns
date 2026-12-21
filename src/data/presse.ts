@@ -17,11 +17,13 @@ export type PressTrack = {
   mp3?: string; // Pfad unter public/presse oder Link
   wav?: string; // Dropbox-Link
   note: string;
+  credits?: [string, string][]; // aus der YouTube-Beschreibung
 };
 
 export const tracks: PressTrack[] = [
   {
     title: 'HALT MICH FEST',
+    credits: [['Text, Gesang', 'Stuard'], ['Schlagzeug, Bass, Gitarren', 'Christian Rieger'], ['Aufgenommen', 'Winzendorf, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
     released: '28.12.2026',
     length: '5:13',
     cover: 'cover-halt-mich-fest.jpg',
@@ -33,6 +35,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'REST IN PEACE',
+    credits: [['Gesang', 'Stuard'], ['Text', 'Christian Rieger (2012)'], ['Bass, Gitarre', 'Christian Rieger'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026']],
     released: '15.08.2026',
     length: '3:55',
     isrc: 'ATQ122615826',
@@ -47,6 +50,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'MAUF',
+    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass, Maultrommel', 'Christian Rieger'], ['E-Gitarre', 'Thomas Kellner'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2016, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
     released: '01.08.2026',
     length: '5:25',
     isrc: 'ATQ122601826',
@@ -62,6 +66,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'GEDANKENWERDEGANG',
+    credits: [['Text, Gesang', 'Stuard (Text 1999)'], ['Bass, Schlagzeug, Akustikgitarre', 'Christian Rieger'], ['E-Gitarre, Akustikgitarre', 'Christian Sieglhuber'], ['Aufgenommen', 'Salzburg, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
     display: 'GEDANKEN\u00ADWERDEGANG',
     released: '11.04.2026',
     length: '4:04',
