@@ -72,7 +72,8 @@ for (const btn of $$('[data-foto]')) {
   });
 }
 fdlg?.querySelector('[data-foto-close]')?.addEventListener('click', () => fdlg.close());
-fdlg?.addEventListener('click', (e) => { if (e.target === fdlg) fdlg.close(); });
+// Klick oder Tippen aufs Foto oder daneben schließt
+fdlg?.addEventListener('click', (e) => { if (e.target === fdlg || e.target === fimg) fdlg.close(); });
 fdlg?.addEventListener('close', () => { lenis?.start(); if (fimg) fimg.removeAttribute('src'); });
 
 /* ---------- Ab hier nur Bewegung ---------- */
