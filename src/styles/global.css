@@ -84,7 +84,7 @@ body {
 .peek { position: fixed; left: 0; top: 0; width: 340px; aspect-ratio: 16/9; pointer-events: none; z-index: 40; visibility: hidden; opacity: 0; }
 
 /* Video-Dialog */
-dialog#player::backdrop { background: rgba(14,14,14,.88); backdrop-filter: blur(3px); }
+dialog#player::backdrop, dialog#foto::backdrop { background: rgba(14,14,14,.88); backdrop-filter: blur(3px); }
 
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }

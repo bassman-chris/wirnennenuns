@@ -90,6 +90,21 @@ export const live = {
   event: 'Das Wirrspiel', lineup: ['Vegetation', 'WIR NENNEN UNS', 'Rosarot'],
   flyer: 'img/flyer-1999.jpg', foto: 'img/foto-1999.jpg',
 };
+// Archiv 1999: Fotos von Stuard, Proben in den Black Lagoon Studios Wien und danach in der Bar.
+// Foto 06 bewusst nicht dabei (unbekannte Person). Andi und Manfred sind gefragt.
+export const archiv: { n: string; w: number; h: number; cap: string; alt: string }[] = [
+  { n: '01', w: 1400, h: 877, cap: 'Probe: Chris, Andi, Manfred', alt: 'Proberaum 1999: Chris mit Bass links, Andi am roten Schlagzeug, Manfred rechts am Notenständer, dahinter ein Marshall-Verstärker.' },
+  { n: '11', w: 1156, h: 1400, cap: 'Chris am Bass', alt: 'Chris mit schwarzem Bass, Augen geschlossen, vor weißer Wand.' },
+  { n: '09', w: 1168, h: 1400, cap: 'Manfred', alt: 'Manfred salutiert mit der Gitarre in der Hand, von unten fotografiert.' },
+  { n: '03', w: 1400, h: 914, cap: 'Andi am Schlagzeug', alt: 'Andi lacht hinter dem Schlagzeug, Sticks in beiden Händen.' },
+  { n: '13', w: 1016, h: 1400, cap: 'Chris', alt: 'Chris mit Bass, Kopf im Nacken, im Proberaum.' },
+  { n: '05', w: 1400, h: 874, cap: 'Danach: Manfred, Chris, Andi', alt: 'In der Bar nach der Probe: Manfred vorne, Chris und Andi lachend auf der blauen Sitzbank, Bierflaschen am Tisch.' },
+  { n: '12', w: 1050, h: 1400, cap: 'Stuard in seinem Zimmer: Langeweile des Gedankenwerdeganges', alt: 'Stuard in seinem Zimmer vor einer Wand voller Zeitungsausschnitte, hält einen Zettel mit der Aufschrift Langeweile des Gedankenwerdeganges.' },
+  { n: '16', w: 1090, h: 1400, cap: 'Manfred am Marshall', alt: 'Manfred spielt Gitarre vor einem Marshall-Turm, Kabel am Boden.' },
+  { n: '08', w: 1232, h: 1400, cap: 'Chris, Manfred, Andi', alt: 'Chris, Manfred und Andi auf der Sitzbank in der Bar, mit Bierflaschen.' },
+  { n: '14', w: 1400, h: 1042, cap: 'Stuard in seinem Zimmer', alt: 'Stuard in seinem Zimmer mit Akustikgitarre auf dem Bett vor einer Wand voller Beatles-Ausschnitte.' },
+  { n: '07', w: 1400, h: 992, cap: 'Irgendwann später', alt: 'Stark überbelichtetes, verschwommenes Foto aus der Bar, Personen nicht erkennbar.' },
+];
 export const interview = 'https://indiecharts.at/magazin/wir-nennen-uns-mauf-passt-eh';
 
 export const links: { name: string; sub: string; href?: string }[] = [

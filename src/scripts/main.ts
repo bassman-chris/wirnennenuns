@@ -57,6 +57,24 @@ dlg?.querySelector('[data-close]')?.addEventListener('click', closePlayer);
 dlg?.addEventListener('close', closePlayer);
 dlg?.addEventListener('click', (e) => { if (e.target === dlg) closePlayer(); });
 
+/* ---------- Fotos vom Archiv groß ansehen ---------- */
+const fdlg = document.querySelector<HTMLDialogElement>('#foto');
+const fimg = fdlg?.querySelector<HTMLImageElement>('[data-foto-img]');
+const fcap = fdlg?.querySelector<HTMLElement>('[data-foto-cap]');
+for (const btn of $$('[data-foto]')) {
+  btn.addEventListener('click', () => {
+    if (!fdlg || !fimg) return;
+    fimg.src = btn.dataset.foto!;
+    fimg.alt = btn.dataset.alt || '';
+    if (fcap) fcap.textContent = btn.dataset.cap || '';
+    lenis?.stop();
+    fdlg.showModal();
+  });
+}
+fdlg?.querySelector('[data-foto-close]')?.addEventListener('click', () => fdlg.close());
+fdlg?.addEventListener('click', (e) => { if (e.target === fdlg) fdlg.close(); });
+fdlg?.addEventListener('close', () => { lenis?.start(); if (fimg) fimg.removeAttribute('src'); });
+
 /* ---------- Ab hier nur Bewegung ---------- */
 if (!reduce) {
   lenis = new Lenis({ anchors: true, lerp: 0.11 });
