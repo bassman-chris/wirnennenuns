@@ -35,8 +35,12 @@ const off = 'inline-block border-2 border-dashed border-ink/40 px-4 py-2 font-mo
     </section>
 
     <!-- Info -->
-    <section class="grid gap-12 border-t-2 border-ink px-5 py-16 md:grid-cols-[1.4fr_1fr] md:px-10">
-      <div>
+    <section class="relative grid gap-12 overflow-hidden border-t-2 border-ink px-5 py-16 md:grid-cols-[1.4fr_1fr] md:px-10">
+      <!-- Hintergrund: Stuards Gitarre, kopiert und blass -->
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[58%]" aria-hidden="true" style="-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)">
+        <img src={`${base}img/gitarre-stuard.jpg`} alt="" class="h-full w-full object-cover object-center opacity-20 mix-blend-multiply [filter:grayscale(1)_contrast(1.5)] md:opacity-45" />
+      </div>
+      <div class="relative">
         <h2 class="mb-6 font-black text-[clamp(32px,5vw,64px)] uppercase leading-none">Über uns</h2>
         <p class="max-w-[60ch] text-lg leading-relaxed">
           Was 1999 aus Jugend, Rebellion, Anarchie und leichtsinnigem Wahn begann, beginnt 27 Jahre später von vorn. WIR NENNEN UNS ist ein eigensinniges Projekt, das es eigentlich gar nicht geben dürfte. Es gibt es trotzdem, mehr als je zuvor. Ein Gedanke, ein Werdegang, ein kleines Wunder.
@@ -49,7 +53,7 @@ const off = 'inline-block border-2 border-dashed border-ink/40 px-4 py-2 font-mo
         </p>
         <p class="mt-5 font-mono text-sm">Interview: <a href={interview} target="_blank" rel="noopener" class="underline decoration-2 underline-offset-4 hover:text-blood">indiecharts.at, „MAUF passt eh“ ↗</a></p>
       </div>
-      <dl class="self-start border-2 border-ink bg-paper-2 p-6 font-mono text-sm shadow-[6px_6px_0_#0e0e0e]">
+      <dl class="relative self-start border-2 border-ink bg-paper-2 p-6 font-mono text-sm shadow-[6px_6px_0_#0e0e0e]">
         {facts.map(([k, v]) => (
           <div class="border-b border-ink/20 py-3 first:pt-0 last:border-0 last:pb-0">
             <dt class="text-[11px] uppercase tracking-[.2em] opacity-60">{k}</dt>
