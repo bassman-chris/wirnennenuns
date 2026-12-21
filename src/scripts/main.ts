@@ -96,6 +96,9 @@ if (!reduce) {
     }, 0.8);
   }
 
+  // Startzustand steht, jetzt dürfen die Buchstaben sichtbar werden
+  document.documentElement.classList.remove('intro');
+
   // Buchstaben zappeln, wenn die Maus drüberfährt
   for (const l of letters) {
     l.addEventListener('pointerenter', () => {

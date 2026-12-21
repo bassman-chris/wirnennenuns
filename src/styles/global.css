@@ -27,8 +27,13 @@ body {
 .grain {
   position: fixed; inset: -50%; width: 200%; height: 200%;
   pointer-events: none; z-index: 60; opacity: .32; mix-blend-mode: overlay;
+  background: url(/img/grain.png) repeat; background-size: 256px;
   animation: grain .5s steps(3) infinite;
 }
+/* Am Handy steht die Körnung still */
+@media (pointer: coarse) { .grain { animation: none; } }
+/* Bis das Script die Intro-Animation aufgebaut hat */
+.intro [data-hero] [data-letter], .intro [data-fade], .intro [data-sticker], .intro [data-type] { visibility: hidden; }
 @keyframes grain {
   0% { transform: translate(0, 0); }
   33% { transform: translate(-3%, 2%); }
