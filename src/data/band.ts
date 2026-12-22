@@ -61,7 +61,7 @@ export const songs: Song[] = [
     smart: smart('9008798776009'),
     sc: 'https://soundcloud.com/wirnennenuns/mauf',
     info: '5:31',
-    text: 'Das Video ist KI-gepromptet und trotzdem von Hand geschnitten, von Chris.',
+    text: 'Das Video ist KI-gepromptet und trotzdem von Hand geschnitten.',
   },
   {
     nr: '01',
