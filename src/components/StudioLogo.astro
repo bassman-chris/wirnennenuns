@@ -1,0 +1,8 @@
+---
+// ChrisRecords-Logo als Link-Inhalt. Buchstaben in Textfarbe, R orange. Höhe über class. Die Pfade stehen nur einmal in der Seite (def).
+import { logoBox, rOutline, rFill, letters } from '../data/studio-logo';
+const { def = false, class: cls = '' } = Astro.props;
+---
+{def
+  ? <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chrisrecords-logo" viewBox={logoBox.join(' ')}><g fill-rule="evenodd"><path fill="#8c8c8c" d={rOutline} /><path fill="#f7931e" d={rFill} /><path fill="currentColor" d={letters} /></g></symbol></svg>
+  : <svg class={cls} viewBox={logoBox.join(' ')} role="img" aria-label="ChrisRecords"><use href="#chrisrecords-logo" /></svg>}

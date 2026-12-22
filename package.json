@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@fontsource/archivo-black": "^5.3.1",
     "@fontsource/rubik-mono-one": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",

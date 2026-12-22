@@ -1,0 +1,217 @@
+---
+// ChrisRecords: Studio-Seite von Chris, Englisch, eigenes Aussehen (Schwarz, Orange, Weiß). Inhalte in src/data/studio.ts.
+import '@fontsource-variable/familjen-grotesk';
+import '../styles/studio.css';
+import fontMain from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import { icons } from '../data/icons';
+import { email } from '../data/band';
+import { logoBox, markBox, rOutline, rFill, letters } from '../data/studio-logo';
+import { works, heroTrack, played, bandInstruments, channels, rooms, serviceNames, type Service } from '../data/studio';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = 'https://wirnennenuns.at/chrisrecords';
+const title = 'ChrisRecords, recording studio in Winzendorf, Austria';
+const description = 'Recording, mixing, mastering, video and bass by Chris. Listen to the records, watch the videos, play the strings.';
+const list = (l: object) => Object.entries(l) as [Service, string][];
+const bars = (p: number[]) => p.map((v, i) => { const h = Math.max(3, v * 0.92); return `M${i * 4 + 1} ${(100 - h) / 2}v${h}`; }).join('');
+const hero = works[heroTrack];
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fontMain} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={`${base}img/studio/favicon.svg`} />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ChrisRecords" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content="https://wirnennenuns.at/img/studio/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ChrisRecords logo, white lettering with an orange R on black" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#audio">Skip to audio</a>
+    <canvas id="liquid" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <a href="#top" class="mark" aria-label="ChrisRecords, back to top">
+        <svg viewBox={markBox.join(' ')} aria-hidden="true"><path fill="#8c8c8c" d={rOutline} /><path fill="#F7931E" d={rFill} /></svg>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#audio">Audio</a><a href="#video">Video</a><a href="#bass">Bass</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-liquid>
+        <h1 id="logo-slot">
+          <svg viewBox={logoBox.join(' ')} role="img" aria-label="ChrisRecords">
+            <path fill="#8c8c8c" fill-rule="evenodd" d={rOutline} /><path fill="#F7931E" fill-rule="evenodd" d={rFill} /><path fill="#fff" fill-rule="evenodd" d={letters} />
+          </svg>
+        </h1>
+        <div class="intro">
+          <p>Chris’s studio in Winzendorf, Austria. Recording, mixing, mastering, video and a lot of bass.</p>
+          <div>
+            <button class="big" data-play data-src={base + hero.mp3} data-title={hero.title} data-cover={base + hero.cover} data-dur={hero.dur}>
+              <i class="pp" aria-hidden="true"></i><span><span data-hero-word>Play</span> {hero.title}</span>
+            </button>
+            <small class="moves">Press play and watch the logo ripple to the beat.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="audio" class="audio" data-liquid aria-labelledby="h-audio">
+        <h2 id="h-audio">Audio</h2>
+        <p class="lead">Chris’s work behind the desk, record by record. The orange block shows which steps he did.</p>
+        <div class="sheet">
+          <div class="row head" aria-hidden="true"><span></span><div class="lanes"><span>Recording</span><span>Mixing</span><span>Mastering</span></div><span></span></div>
+          <ul>
+            {works.map((w, i) => (
+              <li class="row">
+                <div class="what">
+                  <img src={base + w.cover} alt="" width="84" height="84" loading="lazy" />
+                  <div><h3>{w.title}</h3><p>{w.artist}, {w.year}</p><p class="credit">{w.credit}</p></div>
+                </div>
+                <div class="lanes" data-from={w.from}>
+                  {w.from && (
+                    <a class="clip wait" data-wait style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`} href={w.smart} target="_blank" rel="noopener">{w.fromText}, pre-save it</a>
+                  )}
+                  {w.mp3 ? (
+                    <button class="clip" hidden={!!w.from} data-play data-src={base + w.mp3} data-title={w.title} data-cover={base + w.cover} data-dur={w.dur} aria-label={`Play ${w.title}`} style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`}>
+                      <i class="pp" aria-hidden="true"></i>
+                      <span class="wave" aria-hidden="true">
+                        {['all', 'done'].map((c) => <svg class={c} viewBox={`0 0 ${w.peaks!.length * 4} 100`} preserveAspectRatio="none"><path d={bars(w.peaks!)} /></svg>)}
+                      </span>
+                      <span class="dur">{clock(w.dur!)}</span>
+                    </button>
+                  ) : !w.spotify ? (
+                    <div class="clip flat" style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`}>Released on CD</div>
+                  ) : (
+                    <button class="clip" data-embed={w.spotify} data-title={w.title} aria-expanded="false" aria-controls={`embed-${i}`} style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`}>
+                      <i class="pp" aria-hidden="true"></i><span>Listen<span class="sr"> to {w.title} on Spotify</span></span>
+                    </button>
+                  )}
+                </div>
+                <div class="links">
+                  {w.smart && !w.from && <a class="text" href={w.smart} target="_blank" rel="noopener">All services</a>}
+                  {w.archive && <a class="text" href={w.archive} target="_blank" rel="noopener" aria-label={`${w.title} in the SR archive`}>SR archive</a>}
+                  {list(w.links).map(([s, href]) => <a href={href} target="_blank" rel="noopener" aria-label={`${w.title} on ${serviceNames[s]}`} title={serviceNames[s]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s]} /></svg></a>)}
+                </div>
+                {w.spotify && <div class="embed" id={`embed-${i}`} hidden></div>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="video" class="video" aria-labelledby="h-video">
+        <h2 id="h-video">Video</h2>
+        <div role="tablist" aria-label="Video channels">
+          {channels.map((c, i) => <button role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.name}</button>)}
+        </div>
+        {channels.map((c, i) => (
+          <div role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} hidden={i !== 0} class="panel">
+            <div class="stage-col">
+              <div class="stage" style={`aspect-ratio:${c.ratio}`}>
+                <img src={`${base}img/studio/yt-${c.clips[i === 0 ? 1 : 0].yt}.jpg`} alt="" loading="lazy" />
+                <button data-start data-yt={c.clips[i === 0 ? 1 : 0].yt} data-title={c.clips[i === 0 ? 1 : 0].title} aria-label={`Play video ${c.clips[i === 0 ? 1 : 0].title}`}><i class="pp" aria-hidden="true"></i></button>
+                <div class="screen"></div>
+              </div>
+            </div>
+            <div class="setlist">
+              <p>{c.intro}</p>
+              <ul>
+                {c.clips.map((v) => <li><button data-clip data-yt={v.yt} data-title={v.title} data-thumb={`${base}img/studio/yt-${v.yt}.jpg`}><span>{v.title}</span><span>{v.len}</span></button></li>)}
+              </ul>
+              <a class="big dark" href={c.href} target="_blank" rel="noopener">{c.link}</a>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section id="bass" class="bass" aria-labelledby="h-bass">
+        <div class="pad">
+          <h2 id="h-bass">Bass</h2>
+          <p class="lead">Records with Chris on bass. The neck below works, so pluck a string or drag across all four.</p>
+        </div>
+        <div id="neck" class="neck">
+          <div class="names">{['G', 'D', 'A', 'E'].map((n, i) => <button data-string={i} aria-label={`Pluck the open ${n} string`}>{n}</button>)}</div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <ul class="shelf pad">
+          {played.map((a) => (
+            <li>
+              <img src={`${base}img/studio/${a.cover}`} alt={`Cover of ${a.title}`} width="640" height="640" loading="lazy" />
+              <h3>{a.title}</h3>
+              {!a.title.startsWith(a.artist) && <p>{a.artist}</p>}
+              <p>{a.note}</p>
+              <div class="links">
+                {a.archive && <a class="text" href={a.archive} target="_blank" rel="noopener" aria-label={`${a.title} in the SR archive`}>SR archive</a>}
+                {list(a.links).map(([s, href]) => <a href={href} target="_blank" rel="noopener" aria-label={`${a.title} on ${serviceNames[s]}`} title={serviceNames[s]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s]} /></svg></a>)}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="pad more">
+          <h3>And with WIR NENNEN UNS</h3>
+          <dl>{bandInstruments.map(([s, x]) => <div><dt>{s}</dt><dd>{x}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      <section id="studio" class="studio" aria-labelledby="h-studio">
+        <h2 id="h-studio">Studio</h2>
+        <p class="lead">One room in Winzendorf, with the guitars on the wall and the drums miked up.</p>
+        <div class="rooms">
+          {rooms.map((row) => (
+            <div class="shots">
+              {row.map((r) => (
+                <figure style={`--ar:${(r.w / r.h).toFixed(4)}`}>
+                  <img src={`${base}img/studio/${r.src}.webp`} srcset={`${base}img/studio/${r.src}-s.webp 900w, ${base}img/studio/${r.src}.webp ${r.w}w`} sizes={row.length > 1 ? '(max-width: 760px) 100vw, 55vw' : '100vw'} alt={r.alt} width={r.w} height={r.h} loading="lazy" />
+                  <figcaption>{r.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" class="contact" data-liquid aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact</h2>
+        <p class="lead">Questions about a recording, a mix or a video? Write to Chris.</p>
+        <a class="mail" href={`mailto:${email}?subject=ChrisRecords`}>{email}</a>
+        <p class="else">
+          <a href="https://www.youtube.com/@chrisrecords" target="_blank" rel="noopener">ChrisRecords on YouTube</a>
+          <a href={base}>WIR NENNEN UNS, the band</a>
+        </p>
+        <footer>
+          <div><h3>Imprint</h3><p>Media owner: Christian Rieger, Winzendorf, Austria. This page presents the recordings, videos and bass playing of ChrisRecords.</p></div>
+          <div><h3>Privacy</h3><p>No cookies, no tracking. The page is hosted on GitHub Pages, which processes your IP address to deliver it. YouTube and Spotify players load only after you click, then their privacy terms apply. More in the <a href={`${base}#datenschutz`}>privacy notice (German)</a>.</p></div>
+        </footer>
+      </section>
+    </main>
+
+    <div id="player" class="player" role="region" aria-label="Player" hidden>
+      <button id="toggle" aria-label="Pause"><i class="pp" aria-hidden="true"></i></button>
+      <img id="player-cover" src={base + hero.cover} alt="" width="48" height="48" />
+      <strong id="player-title"></strong>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song" />
+      <span id="time">0:00</span>
+      <button id="player-close" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" fill="none" /></svg></button>
+      <p id="player-msg" role="alert" hidden></p>
+    </div>
+    <script>
+      import '../scripts/studio/main.ts';
+    </script>
+  </body>
+</html>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
+import StudioLogo from '../components/StudioLogo.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 import { songs, premiere, youtube, playlist, interview, live, email, labelEmail, links, services, streaming, thumb, watch, archiv } from '../data/band';
 import { icons } from '../data/icons';
@@ -302,7 +303,7 @@ const members = [
         <span class="bg-ink px-3 py-2 text-paper">Herkunft Baden</span><span>→</span>
         <span class="bg-acid px-3 py-2">Proben in Wien</span><span>→</span>
         <span class="border-2 border-ink px-3 py-2">Studio ChrisRecords Wiener Neudorf <span class="opacity-60">(früher)</span></span><span>→</span>
-        <span class="border-2 border-ink px-3 py-2">Studio ChrisRecords Winzendorf</span>
+        <a href={`${base}chrisrecords`} class="inline-flex flex-wrap items-center gap-x-4 gap-y-2 border-2 border-ink bg-ink px-4 py-3 text-paper transition hover:text-acid"><StudioLogo def /><span>Studio</span><StudioLogo class="h-12 w-auto md:h-14" /><span>Winzendorf ↗</span></a>
       </div>
       <p class="mt-8 max-w-[62ch] text-lg" data-reveal>Live gibt es gerade keine Auftritte. Die beiden holen alte Songs aus der Schublade, nehmen sie teilweise neu auf und drehen Videos dazu.</p>
     </section>
@@ -375,7 +376,7 @@ const members = [
           </div>
         </section>
       </div>
-      <p class="mt-12">© 2026 WIR NENNEN UNS · <a href="#impressum" class="hover:text-acid">Impressum</a> · <a href="#datenschutz" class="hover:text-acid">Datenschutz</a> · <a href={`${base}presse`} class="hover:text-acid">Presse</a></p>
+      <p class="mt-12">© 2026 WIR NENNEN UNS · <a href="#impressum" class="hover:text-acid">Impressum</a> · <a href="#datenschutz" class="hover:text-acid">Datenschutz</a> · <a href={`${base}presse`} class="hover:text-acid">Presse</a> · <a href={`${base}chrisrecords`} class="inline-flex items-center gap-2 align-middle hover:text-acid">Studio <StudioLogo class="h-8 w-auto" /></a></p>
     </div>
   </footer>
 
