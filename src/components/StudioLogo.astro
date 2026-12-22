@@ -5,4 +5,4 @@ const { def = false, class: cls = '' } = Astro.props;
 ---
 {def
   ? <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chrisrecords-logo" viewBox={logoBox.join(' ')}><g fill-rule="evenodd"><path fill="#8c8c8c" d={rOutline} /><path fill="#f7931e" d={rFill} /><path fill="currentColor" d={letters} /></g></symbol></svg>
-  : <svg class={cls} viewBox={logoBox.join(' ')} role="img" aria-label="ChrisRecords"><use href="#chrisrecords-logo" /></svg>}
+  : <svg class={cls} viewBox={`0 0 ${logoBox[2]} ${logoBox[3]}`} role="img" aria-label="ChrisRecords"><use href="#chrisrecords-logo" /></svg>}
