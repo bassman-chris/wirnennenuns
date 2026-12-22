@@ -26,6 +26,7 @@ export type Song = {
   tag?: string;
   premiere?: boolean;
   smart?: string; // Smartlink zu allen Streaming-Diensten (Artistcamp)
+  presave?: string; // Spotify-Vormerkung vor dem Release, danach durch smart ersetzen
   sc?: string; // SoundCloud-Track (nicht im Smartlink)
   text: string;
 };
@@ -39,6 +40,7 @@ export const songs: Song[] = [
     premiere: true,
     yt: 'XFFq8LqOdJY',
     info: '28.12.2026',
+    presave: smart('9008798796663'),
     text: 'Der nächste Song. Das Video feiert am 28. Dezember 2026 um Mitternacht Premiere auf YouTube.',
   },
   {
