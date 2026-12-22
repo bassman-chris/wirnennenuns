@@ -26,6 +26,8 @@ export const tracks: PressTrack[] = [
     credits: [['Text, Gesang', 'Stuard'], ['Schlagzeug, Bass, Gitarren', 'Christian Rieger'], ['Aufgenommen', 'Winzendorf, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
     released: '28.12.2026',
     length: '5:13',
+    isrc: 'ATQ122602812',
+    ean: '9008798796663',
     cover: 'cover-halt-mich-fest.jpg',
     coverWeb: 'cover-halt-mich-fest-700.jpg',
     mp3: 'WIR-NENNEN-UNS-HALT-MICH-FEST.mp3',
