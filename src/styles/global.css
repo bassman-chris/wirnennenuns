@@ -13,12 +13,14 @@
 }
 
 html { background: var(--color-ink); }
+/* clip auf beiden: sonst machen Sticker und Stempel die Seite am Handy breiter als den Bildschirm */
+html { overflow-x: clip; }
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-type);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 ::selection { background: var(--color-acid); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-blood); outline-offset: 3px; }
