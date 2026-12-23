@@ -6,6 +6,7 @@ export type PressTrack = {
   title: string;
   display?: string;
   released: string; // Erscheinungsdatum
+  soon?: boolean; // noch nicht erschienen: „Erscheint“ statt „Erschienen“, Knopf „Premiere“
   length: string;
   isrc?: string;
   ean?: string;
@@ -22,8 +23,21 @@ export type PressTrack = {
 
 export const tracks: PressTrack[] = [
   {
+    title: 'FRAG MICH MAL',
+    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass', 'Christian Rieger'], ['Gitarre', 'Freak Weber'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
+    released: '16.01.2027',
+    soon: true,
+    length: '4:28',
+    cover: 'cover-frag-mich-mal.jpg',
+    coverWeb: 'cover-frag-mich-mal-700.jpg',
+    mp3: 'WIR-NENNEN-UNS-FRAG-MICH-MAL.mp3',
+    wav: 'https://www.dropbox.com/scl/fi/wc5gla0do3ouu4xwuts2f/WIR-NENNEN-UNS-FRAG-MICH-MAL.wav?rlkey=9f8b901ezrysurqod8bv7b5vp&dl=1',
+    yt: 'fBN95uAAvQo',
+    note: 'Die nächste Single. Das Video hat am 16.01.2027 um Mitternacht Premiere auf YouTube.',
+  },
+  {
     title: 'HALT MICH FEST',
-    credits: [['Text, Gesang', 'Stuard'], ['Schlagzeug, Bass, Gitarren', 'Christian Rieger'], ['Aufgenommen', 'Winzendorf, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
+    credits: [['Text, Gesang', 'Stuard'], ['Schlagzeug, Bass, Gitarren', 'Christian Rieger'], ['Aufgenommen', 'Winzendorf, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
     released: '28.12.2026',
     length: '5:13',
     isrc: 'ATQ122602812',
@@ -37,7 +51,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'REST IN PEACE',
-    credits: [['Gesang', 'Stuard'], ['Text', 'Christian Rieger (2012)'], ['Bass, Gitarre', 'Christian Rieger'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
+    credits: [['Gesang', 'Stuard'], ['Text', 'Christian Rieger (2012)'], ['Bass, Gitarre', 'Christian Rieger'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
     released: '15.08.2026',
     length: '3:55',
     isrc: 'ATQ122615826',
@@ -52,7 +66,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'MAUF',
-    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass, Maultrommel', 'Christian Rieger'], ['E-Gitarre', 'Thomas Kellner'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2016, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
+    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass, Maultrommel', 'Christian Rieger'], ['E-Gitarre', 'Thomas Kellner'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2016, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
     released: '01.08.2026',
     length: '5:25',
     isrc: 'ATQ122601826',
@@ -68,7 +82,7 @@ export const tracks: PressTrack[] = [
   },
   {
     title: 'GEDANKENWERDEGANG',
-    credits: [['Text, Gesang', 'Stuard (Text 1999)'], ['Bass, Schlagzeug, Akustikgitarre', 'Christian Rieger'], ['E-Gitarre, Akustikgitarre', 'Christian Sieglhuber'], ['Aufgenommen', 'Salzburg, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger']],
+    credits: [['Text, Gesang', 'Stuard (Text 1999)'], ['Bass, Schlagzeug, Akustikgitarre', 'Christian Rieger'], ['E-Gitarre, Akustikgitarre', 'Christian Sieglhuber'], ['Aufgenommen', 'Salzburg, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
     display: 'GEDANKEN\u00ADWERDEGANG',
     released: '11.04.2026',
     length: '4:04',
@@ -102,6 +116,7 @@ export const facts = [
   ['Stil', 'Indie, Alternative, Post-Punk, deutschsprachig, Sprechgesang'],
   ['Seit', '1999, neu gestartet 2026'],
   ['Releases', '4 Singles mit Video, 2026'],
+  ['Als Nächstes', 'FRAG MICH MAL, 16.01.2027'],
 ];
 
 export const photos = [

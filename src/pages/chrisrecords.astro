@@ -84,8 +84,9 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
                   <div><h3>{w.title}</h3><p>{w.artist}, {w.year}</p><p class="credit">{w.credit}</p></div>
                 </div>
                 <div class="lanes" data-from={w.from}>
+                  {['Recording', 'Mixing', 'Mastering'].map((s, n) => <span class:list={['step', { on: n + 1 >= w.lanes[0] && n + 1 <= w.lanes[1] }]} style={`grid-column:${n + 1}`} aria-hidden="true">{s}</span>)}
                   {w.from && (
-                    <a class="clip wait" data-wait style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`} href={w.smart} target="_blank" rel="noopener">{w.fromText}, pre-save it</a>
+                    <a class="clip wait" data-wait style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`} href={w.smart ?? w.premiere} target="_blank" rel="noopener">{w.fromText}, {w.smart ? 'pre-save it' : 'see the premiere'}</a>
                   )}
                   {w.mp3 ? (
                     <button class="clip" hidden={!!w.from} data-play data-src={base + w.mp3} data-title={w.title} data-cover={base + w.cover} data-dur={w.dur} aria-label={`Play ${w.title}`} style={`grid-column:${w.lanes[0]}/${w.lanes[1] + 1}`}>
@@ -124,8 +125,8 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
           <div role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} hidden={i !== 0} class="panel">
             <div class="stage-col">
               <div class="stage" style={`aspect-ratio:${c.ratio}`}>
-                <img src={`${base}img/studio/yt-${c.clips[i === 0 ? 1 : 0].yt}.jpg`} alt="" loading="lazy" />
-                <button data-start data-yt={c.clips[i === 0 ? 1 : 0].yt} data-title={c.clips[i === 0 ? 1 : 0].title} aria-label={`Play video ${c.clips[i === 0 ? 1 : 0].title}`}><i class="pp" aria-hidden="true"></i></button>
+                <img src={`${base}img/studio/yt-${c.clips[i === 0 ? 2 : 0].yt}.jpg`} alt="" loading="lazy" />
+                <button data-start data-yt={c.clips[i === 0 ? 2 : 0].yt} data-title={c.clips[i === 0 ? 2 : 0].title} aria-label={`Play video ${c.clips[i === 0 ? 2 : 0].title}`}><i class="pp" aria-hidden="true"></i></button>
                 <div class="screen"></div>
               </div>
             </div>

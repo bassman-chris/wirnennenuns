@@ -50,6 +50,7 @@ export type Work = {
   from?: string; fromText?: string; // vor diesem Zeitpunkt nicht abspielbar
   spotify?: string; // fremde Alben, Spotify-Player nach Klick
   archive?: string;
+  premiere?: string; // Link zur Video-Premiere, solange es noch keinen Smartlink gibt
 };
 const smart = (ean: string) => `https://smartlinks.artistcamp.com/${ean}/`;
 const wnu = (title: string, file: keyof typeof peaks, cover: string, ean: string, sc?: string, extra: Partial<Work> = {}): Work => ({
@@ -61,6 +62,8 @@ const wnu = (title: string, file: keyof typeof peaks, cover: string, ean: string
 const work = (a: Album, credit: string, lanes: [number, number]): Work => ({ ...a, cover: `img/studio/${a.cover}`, credit, lanes });
 
 export const works: Work[] = [
+  // Sobald die EAN da ist: eintragen, smart und premiere hier löschen
+  wnu('FRAG MICH MAL', 'FRAG-MICH-MAL', 'frag-mich-mal', '', undefined, { year: '2027', smart: undefined, premiere: 'https://youtu.be/fBN95uAAvQo', from: '2027-01-16T00:00:00+01:00', fromText: 'Out 16 January 2027' }),
   wnu('HALT MICH FEST', 'HALT-MICH-FEST', 'halt-mich-fest', '9008798796663', undefined, { from: '2026-12-28T00:00:00+01:00', fromText: 'Out 28 December 2026' }),
   wnu('REST IN PEACE', 'REST-IN-PEACE', 'rest-in-peace', '9008798776023', 'rip-rest-in-peace'),
   wnu('MAUF', 'MAUF', 'mauf', '9008798776009', 'mauf'),
@@ -71,7 +74,7 @@ export const works: Work[] = [
   work(albums.spite, 'Recorded and mixed', [1, 2]),
   work(albums.stardust, 'Recorded and mixed', [1, 2]),
 ];
-export const heroTrack = 1; // Song hinter dem Knopf im Kopf der Seite
+export const heroTrack = 2; // Song hinter dem Knopf im Kopf der Seite
 
 // ---------- Bass: wo Chris mitspielt ----------
 export const played: (Album & { note: string })[] = [
@@ -88,6 +91,7 @@ export const played: (Album & { note: string })[] = [
   { ...albums.pump, note: 'Album, 2003' },
 ];
 export const bandInstruments: [string, string][] = [
+  ['FRAG MICH MAL', 'Bass'],
   ['HALT MICH FEST', 'Bass, drums, guitars'],
   ['REST IN PEACE', 'Bass, guitar'],
   ['MAUF', 'Bass, jew’s harp'],
@@ -117,6 +121,7 @@ export const channels: { id: string; name: string; intro: string; href: string; 
     intro: 'Every single gets its own video, made by Chris.',
     href: 'https://www.youtube.com/@wirnennenuns', link: 'WIR NENNEN UNS on YouTube',
     clips: [
+      { yt: 'fBN95uAAvQo', title: 'FRAG MICH MAL', len: '16 Jan 2027' },
       { yt: 'XFFq8LqOdJY', title: 'HALT MICH FEST', len: '28 Dec 2026' },
       { yt: 'D2hh5c03bO8', title: 'REST IN PEACE', len: '3:57' },
       { yt: '3YUTvivUr2c', title: 'MAUF', len: '5:31' },

@@ -24,7 +24,7 @@ export type Song = {
   yt: string; // YouTube-ID
   info: string; // Länge oder Datum
   tag?: string;
-  premiere?: boolean;
+  premiere?: { at: string; day: string }; // Aufkleber mit Countdown am Video, Wiener Zeit
   smart?: string; // Smartlink zu allen Streaming-Diensten (Artistcamp)
   presave?: string; // Spotify-Vormerkung vor dem Release, danach durch smart ersetzen
   sc?: string; // SoundCloud-Track (nicht im Smartlink)
@@ -34,10 +34,19 @@ export type Song = {
 // Reihenfolge: neuester Release oben, ältester unten. nr = Release-Nummer (01 = erster Release).
 export const songs: Song[] = [
   {
+    nr: '05',
+    title: 'FRAG MICH MAL',
+    tag: 'Single',
+    premiere: { at: '2027-01-16T00:00:00+01:00', day: '16.01.' },
+    yt: 'fBN95uAAvQo',
+    info: '16.01.2027',
+    text: 'Es war einmal an der Weinstraße. Das Video feiert am 16. Jänner 2027 um Mitternacht Premiere auf YouTube.',
+  },
+  {
     nr: '04',
     title: 'HALT MICH FEST',
     tag: 'Single',
-    premiere: true,
+    premiere: { at: '2026-12-28T00:00:00+01:00', day: '28.12.' },
     yt: 'XFFq8LqOdJY',
     info: '28.12.2026',
     presave: smart('9008798796663'),
@@ -76,7 +85,7 @@ export const songs: Song[] = [
   },
 ];
 
-// Premiere HALT MICH FEST, Wiener Zeit
+// Großer Aufkleber ganz oben: die nächste Premiere, Wiener Zeit. Nach dem 28.12.2026 auf FRAG MICH MAL umstellen.
 export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';

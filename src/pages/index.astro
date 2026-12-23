@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 import { songs, premiere, youtube, playlist, interview, live, email, labelEmail, links, services, streaming, thumb, watch, archiv } from '../data/band';
 import { icons } from '../data/icons';
 
-const beltA = ['HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
+const beltA = ['FRAG MICH MAL', 'HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', 'WINZENDORF', '34TO7RECORDS'];
 const tilts = [-3.5, 2.5, -1.5, 3];
 const pinTilts = [-2.5, 2, -1, 3, -3, 1.5, -2, 2.5, -1.5, 1, -2.5];
@@ -128,14 +128,14 @@ const members = [
       </div>
       <div class="grid gap-x-8 gap-y-16 sm:grid-cols-2">
         {songs.map((s, i) => (
-          <figure class="relative min-w-0" data-card style={`--tilt:${tilts[i % tilts.length]}deg`}>
+          <figure class="relative min-w-0 sm:last:odd:col-span-2 sm:last:odd:mx-auto sm:last:odd:w-[calc(50%-1rem)]" data-card style={`--tilt:${tilts[i % tilts.length]}deg`}>
             <span class="tape -top-3 left-6 -rotate-6"></span>
             <span class="tape -top-2 right-8 rotate-6"></span>
             {s.premiere && (
               <span class="pointer-events-none absolute -right-3 -top-8 z-10 flex h-28 w-28 rotate-12 flex-col items-center justify-center rounded-full bg-blood p-3 text-center text-paper shadow-[5px_5px_0_#dfff1a] md:h-32 md:w-32" data-stamp>
                 <span class="font-mono text-[10px] uppercase tracking-[.2em]">Premiere</span>
-                <span class="font-black text-lg leading-none md:text-xl">28.12.</span>
-                <span class="mt-1 font-mono text-[11px] font-bold" data-countdown={premiere.at}>00:00</span>
+                <span class="font-black text-lg leading-none md:text-xl">{s.premiere.day}</span>
+                <span class="mt-1 font-mono text-[11px] font-bold" data-countdown={s.premiere.at}>00:00</span>
               </span>
             )}
             <button type="button" data-play={s.yt} data-title={s.title}
