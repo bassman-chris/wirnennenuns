@@ -25,7 +25,7 @@ export type PressTrack = {
 export const tracks: PressTrack[] = inOrder<PressTrack>([
   {
     title: 'FRAG MICH MAL',
-    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass', 'Christian Rieger'], ['Gitarre', 'Freak Weber'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
+    credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass', 'Christian Rieger'], ['Gitarre', 'Freak Weber'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Storyboard', 'Stuard'], ['Kamera', 'Clara'], ['Video-Postproduktion', 'Christian Rieger 2026']],
     released: '16.01.2027',
     length: '4:28',
     cover: 'cover-frag-mich-mal.jpg',
@@ -51,7 +51,7 @@ export const tracks: PressTrack[] = inOrder<PressTrack>([
   },
   {
     title: 'REST IN PEACE',
-    credits: [['Gesang', 'Stuard'], ['Text', 'Christian Rieger (2012)'], ['Bass, Gitarre', 'Christian Rieger'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
+    credits: [['Gesang', 'Stuard'], ['Text', 'Christian Rieger (2012)'], ['Bass, Gitarre', 'Christian Rieger'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Winzendorf, Andelsbuch 2025'], ['Mix, Master', 'Christian Rieger 2026'], ['Kamera', 'Clara, Christian Rieger, Stuard'], ['Video-Postproduktion', 'Christian Rieger 2026']],
     released: '15.08.2026',
     length: '3:55',
     isrc: 'ATQ122615826',
