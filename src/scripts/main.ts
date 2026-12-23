@@ -99,19 +99,31 @@ if (!reduce) {
     .from('[data-fade]', { opacity: 0, y: 20, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '-=.4')
     .from('[data-sticker]', { scale: 0, rotation: -140, duration: 0.9, ease: 'elastic.out(1,.55)' }, '-=.4');
 
-  // Schreibmaschinen-Effekt
+  // Schreibmaschinen-Effekt. Der ganze Text liegt von Anfang an unsichtbar da und wird nur aufgedeckt,
+  // damit der Platz reserviert ist und darunter nichts springt.
   const typeEl = document.querySelector<HTMLElement>('[data-type]');
   if (typeEl) {
     const full = typeEl.textContent!.trim();
     typeEl.setAttribute('aria-label', full);
-    typeEl.textContent = '';
-    const span = document.createElement('span');
-    span.setAttribute('aria-hidden', 'true');
-    typeEl.append(span);
+    const [shown, caret, rest] = [0, 1, 2].map(() => {
+      const span = document.createElement('span');
+      span.setAttribute('aria-hidden', 'true');
+      return span;
+    });
+    caret.textContent = '▌';
+    caret.style.position = 'absolute'; // nimmt keinen Platz weg
+    rest.style.visibility = 'hidden';
+    rest.textContent = full;
+    typeEl.replaceChildren(shown, caret, rest);
     const st = { n: 0 };
     intro.to(st, {
       n: full.length, duration: Math.min(full.length * 0.028, 4), ease: 'none',
-      onUpdate: () => { span.textContent = full.slice(0, Math.round(st.n)) + (st.n < full.length ? '▌' : ''); },
+      onUpdate: () => {
+        const n = Math.round(st.n);
+        shown.textContent = full.slice(0, n);
+        rest.textContent = full.slice(n);
+      },
+      onComplete: () => { typeEl.textContent = full; },
     }, 0.8);
   }
 
