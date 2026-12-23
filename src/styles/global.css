@@ -92,3 +92,24 @@ dialog#player::backdrop, dialog#foto::backdrop { background: rgba(14,14,14,.88);
   .grain { animation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Schriftzug oben mit Premieren-Stickern. 7em Breite hält immer drei Zeilen: WIR / NENNEN / UNS */
+.wordmark { position: relative; font-size: clamp(54px, 14.5vw, 230px); max-width: 7em; }
+.stickers { display: flex; justify-content: center; gap: 20px; margin-top: 28px; }
+.sticker { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 138px; height: 138px; padding: 10px; border-radius: 50%; text-align: center; box-shadow: 5px 5px 0 #0e0e0e; transition: rotate .2s; }
+.sticker:hover { rotate: 0deg; }
+.sticker-a { background: #dfff1a; color: #0e0e0e; rotate: 8deg; }
+.sticker-b { background: #ff2d55; color: #ece8dc; rotate: -8deg; }
+.sticker-label { font: 400 10px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .18em; }
+.sticker-title { font-family: var(--font-black); font-size: 17px; line-height: 1; margin: 4px 0 6px; }
+.sticker-time { font: 700 12px/1.2 var(--font-mono); white-space: nowrap; }
+@media (min-width: 768px) {
+  .stickers { display: contents; }
+  .sticker { position: absolute; padding: 0; }
+  .sticker-a { width: 1.32em; height: 1.32em; left: 4.2em; top: -.3em; rotate: 12deg; }
+  .sticker-b { width: 1.12em; height: 1.12em; left: 3.75em; bottom: -.08em; rotate: -12deg; }
+  .sticker-label { font-size: max(10px, .055em); }
+  .sticker-title { font-size: .15em; margin: .2em 0 .3em; }
+  .sticker-b .sticker-title { font-size: .13em; }
+  .sticker-time { font-size: max(11px, .07em); }
+}

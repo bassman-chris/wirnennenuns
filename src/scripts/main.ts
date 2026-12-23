@@ -85,6 +85,7 @@ if (!reduce) {
 
   // Hero: Buchstaben fallen wie ausgeschnittene Schnipsel aufs Papier
   const letters = $$('[data-hero] [data-letter]');
+  const tilt = (el: HTMLElement) => parseFloat(el.style.getPropertyValue('--r')) || 0; // Schräglage aus Ransom.astro
   const intro = gsap.timeline({ defaults: { ease: 'back.out(1.6)' } });
   intro
     .from(letters, {
@@ -95,6 +96,22 @@ if (!reduce) {
       duration: 0.9,
       stagger: { each: 0.045, from: 'random' },
       clearProps: 'x,y,opacity',
+    })
+    // Hero beim Scrollen leicht zerlegen. Erst nach dem Fallen anlegen und immer von 0 aus,
+    // sonst merkt sich GSAP die Startwerte des Fallens und die Buchstaben fliegen über die Sticker.
+    .add(() => {
+      if (!document.querySelector('.wordmark')) return; // nur auf der Startseite
+      const em = parseFloat(getComputedStyle(document.querySelector('.wordmark')!).fontSize);
+      const scrollTrigger = { trigger: '.wordmark', start: () => Math.max(1, document.querySelector('.wordmark')!.getBoundingClientRect().top + scrollY - innerHeight * 0.1), end: 'bottom top', scrub: true };
+      gsap.fromTo(letters, { y: 0, rotation: (_, el) => tilt(el) }, {
+        y: (i) => (i % 2 ? -1 : 1) * gsap.utils.random(0.04, 0.12) * em,
+        rotation: (_, el) => tilt(el) + gsap.utils.random(-6, 6), ease: 'none', immediateRender: false, scrollTrigger,
+      });
+      // Die Sticker weichen dabei aus (nur wo sie neben dem Schriftzug hängen)
+      if (matchMedia('(min-width: 768px)').matches) {
+        gsap.fromTo('.sticker-a', { x: 0, y: 0 }, { x: 0.15 * em, y: -0.3 * em, ease: 'none', immediateRender: false, scrollTrigger: { ...scrollTrigger } });
+        gsap.fromTo('.sticker-b', { x: 0 }, { x: 0.5 * em, ease: 'none', immediateRender: false, scrollTrigger: { ...scrollTrigger } });
+      }
     })
     .from('[data-fade]', { opacity: 0, y: 20, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '-=.4')
     .from('[data-sticker]', { scale: 0, rotation: -140, duration: 0.9, ease: 'elastic.out(1,.55)' }, '-=.4');
@@ -134,17 +151,9 @@ if (!reduce) {
   for (const l of letters) {
     l.addEventListener('pointerenter', () => {
       gsap.to(l, { rotation: gsap.utils.random(-25, 25), y: gsap.utils.random(-14, 8), duration: 0.25, ease: 'power2.out', overwrite: true });
-      gsap.to(l, { rotation: 0, y: 0, duration: 1.2, delay: 0.25, ease: 'elastic.out(1,.3)' });
+      gsap.to(l, { rotation: tilt(l), y: 0, duration: 1.2, delay: 0.25, ease: 'elastic.out(1,.3)' });
     });
   }
-
-  // Hero beim Scrollen leicht zerlegen
-  gsap.to(letters, {
-    y: (i) => (i % 2 ? -1 : 1) * gsap.utils.random(20, 90),
-    rotation: () => gsap.utils.random(-12, 12),
-    ease: 'none',
-    scrollTrigger: { trigger: '[data-hero]', start: 'top 20%', end: 'bottom top', scrub: true },
-  });
 
   // Laufbänder, schneller beim Scrollen
   const belts = $$('[data-marquee]').map((el) => {

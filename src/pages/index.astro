@@ -49,18 +49,21 @@ const members = [
         </ul>
       </div>
       <p class="mb-6 font-mono text-xs uppercase tracking-[.25em]" data-fade>Indie aus Österreich · Baden · Wien</p>
-      <div class="relative">
-        <h1 class="text-[clamp(54px,14.5vw,230px)] leading-[.95]" data-hero>
+      <!-- Schriftzug und Sticker teilen sich eine Schriftgröße: alle Maße in em, daher passt es bei jeder Breite -->
+      <div class="wordmark">
+        <h1 class="leading-[.95]" data-hero>
           <Ransom text="WIR NENNEN UNS" seed={11} />
         </h1>
-        <!-- zweiter Sticker: der Release danach, in der freien Fläche neben UNS -->
-        {premieres[1] && (
-          <a href={watch(premieres[1].yt)} target="_blank" rel="noopener" data-sticker
-             class="absolute -bottom-5 right-[8vw] hidden h-36 w-36 -rotate-12 flex-col items-center justify-center rounded-full bg-blood p-3 text-center text-paper shadow-[5px_5px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:right-[22vw] lg:h-48 lg:w-48 xl:h-56 xl:w-56">
-            <span class="font-mono text-[11px] uppercase tracking-[.2em]">Danach</span>
-            <span class="font-black text-base leading-none lg:text-xl xl:text-2xl">{premieres[1].title}</span>
-            <span class="mt-2 font-mono text-xs font-bold lg:text-sm" data-countdown={premieres[1].at}>{premieres[1].day} · 00:00</span>
-          </a>
+        {premieres.length > 0 && (
+          <div class="stickers">
+            {premieres.slice(0, 2).map((x, i) => (
+              <a href={watch(x.yt)} target="_blank" rel="noopener" data-sticker class:list={['sticker', i === 0 ? 'sticker-a' : 'sticker-b']}>
+                <span class="sticker-label">{i === 0 ? 'Premiere' : 'Danach'}</span>
+                <span class="sticker-title">{x.title}</span>
+                <span class="sticker-time" data-countdown={x.at}>{x.day} · 00:00</span>
+              </a>
+            ))}
+          </div>
         )}
       </div>
       <p class="mt-10 max-w-[48ch] text-[clamp(17px,1.9vw,25px)] leading-snug" data-type>
@@ -70,16 +73,6 @@ const members = [
         <a href={youtube} target="_blank" rel="noopener" class="border-2 border-ink bg-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] text-paper transition hover:-rotate-2 hover:bg-blood">▶ Auf YouTube</a>
         <a href="#songs" class="border-2 border-ink px-6 py-4 font-mono text-sm font-bold uppercase tracking-[.15em] transition hover:rotate-2 hover:bg-acid">Die Songs ↓</a>
       </div>
-
-      <!-- Premieren-Sticker -->
-      {premieres[0] && (
-        <a href={watch(premieres[0].yt)} target="_blank" rel="noopener" data-sticker
-           class="absolute right-[4vw] top-[14vh] hidden h-52 w-52 rotate-12 flex-col items-center justify-center rounded-full bg-acid p-6 text-center shadow-[6px_6px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:h-64 lg:w-64">
-          <span class="font-mono text-[11px] uppercase tracking-[.2em]">Premiere</span>
-          <span class="font-black text-xl leading-none lg:text-2xl">{premieres[0].title}</span>
-          <span class="mt-2 font-mono text-sm font-bold" data-countdown={premieres[0].at}>{premieres[0].day} · 00:00</span>
-        </a>
-      )}
     </section>
 
     <!-- Laufbänder, gekreuzt -->
