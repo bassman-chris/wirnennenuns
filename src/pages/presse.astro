@@ -2,7 +2,7 @@
 // Presse-Seite für Radios und Redaktionen. Nicht im Menü, Link unten auf der Startseite und in den Promo-Mails.
 import Layout from '../layouts/Layout.astro';
 import Ransom from '../components/Ransom.astro';
-import { email, labelEmail, youtube, interview, thumb, watch } from '../data/band';
+import { isSoon, email, labelEmail, youtube, interview, thumb, watch } from '../data/band';
 import { tracks, zip, wavFolder, credits, facts, photos } from '../data/presse';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -75,7 +75,7 @@ const off = 'inline-block border-2 border-dashed border-ink/40 px-4 py-2 font-mo
             <div>
               <h3 class="font-black text-[clamp(26px,4vw,48px)] uppercase leading-none [overflow-wrap:anywhere]">{t.display ?? t.title}</h3>
               <p class="mt-3 font-mono text-xs uppercase tracking-[.15em]">
-                {t.soon ? 'Erscheint' : 'Erschienen'} {t.released}{t.length && <> · {t.length}</>}{t.isrc && <> · ISRC {t.isrc}</>}
+                {isSoon(t.released) ? 'Erscheint' : 'Erschienen'} {t.released}{t.length && <> · {t.length}</>}{t.isrc && <> · ISRC {t.isrc}</>}
                 {t.explicit && <span class="ml-2 inline-block bg-blood px-1.5 py-0.5 text-paper">Explicit</span>}
               </p>
               <p class="mt-3 max-w-[60ch] opacity-80">{t.note}</p>
@@ -90,7 +90,7 @@ const off = 'inline-block border-2 border-dashed border-ink/40 px-4 py-2 font-mo
                 {t.wav ? <a href={t.wav} class={btn}>↓ WAV</a> : <span class={off}>WAV folgt</span>}
                 {t.cover ? <a href={p(t.cover)} download class={btn}>↓ Cover</a> : <span class={off}>Cover folgt</span>}
                 {t.smart && <a href={t.smart} target="_blank" rel="noopener" class={btn}>▶ Spotify &amp; Co.</a>}
-                <a href={watch(t.yt)} target="_blank" rel="noopener" class={btn}>▶ {t.soon ? 'Premiere' : 'Video'}</a>
+                <a href={watch(t.yt)} target="_blank" rel="noopener" class={btn}>▶ {isSoon(t.released) ? 'Premiere' : 'Video'}</a>
               </div>
             </div>
           </li>

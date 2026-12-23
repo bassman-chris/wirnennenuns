@@ -4,10 +4,10 @@ import Torn from '../components/Torn.astro';
 import Ransom from '../components/Ransom.astro';
 import StudioLogo from '../components/StudioLogo.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-import { songs, premiere, youtube, playlist, interview, live, email, labelEmail, links, services, streaming, thumb, watch, archiv } from '../data/band';
+import { songs, premieres, youtube, playlist, interview, live, email, labelEmail, links, services, streaming, thumb, watch, archiv } from '../data/band';
 import { icons } from '../data/icons';
 
-const beltA = ['FRAG MICH MAL', 'HALT MICH FEST', 'REST IN PEACE', 'MAUF', 'GEDANKENWERDEGANG'];
+const beltA = songs.map((s) => s.title);
 const beltB = ['SPRECHGESANG', 'POST-PUNK', 'BADEN', 'WIEN', 'WIENER NEUDORF', 'WINZENDORF', '34TO7RECORDS'];
 const tilts = [-3.5, 2.5, -1.5, 3];
 const pinTilts = [-2.5, 2, -1, 3, -3, 1.5, -2, 2.5, -1.5, 1, -2.5];
@@ -49,9 +49,20 @@ const members = [
         </ul>
       </div>
       <p class="mb-6 font-mono text-xs uppercase tracking-[.25em]" data-fade>Indie aus Österreich · Baden · Wien</p>
-      <h1 class="text-[clamp(54px,14.5vw,230px)] leading-[.95]" data-hero>
-        <Ransom text="WIR NENNEN UNS" seed={11} />
-      </h1>
+      <div class="relative">
+        <h1 class="text-[clamp(54px,14.5vw,230px)] leading-[.95]" data-hero>
+          <Ransom text="WIR NENNEN UNS" seed={11} />
+        </h1>
+        <!-- zweiter Sticker: der Release danach, in der freien Fläche neben UNS -->
+        {premieres[1] && (
+          <a href={watch(premieres[1].yt)} target="_blank" rel="noopener" data-sticker
+             class="absolute -bottom-5 right-[8vw] hidden h-36 w-36 -rotate-12 flex-col items-center justify-center rounded-full bg-blood p-3 text-center text-paper shadow-[5px_5px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:right-[22vw] lg:h-48 lg:w-48 xl:h-56 xl:w-56">
+            <span class="font-mono text-[11px] uppercase tracking-[.2em]">Danach</span>
+            <span class="font-black text-base leading-none lg:text-xl xl:text-2xl">{premieres[1].title}</span>
+            <span class="mt-2 font-mono text-xs font-bold lg:text-sm" data-countdown={premieres[1].at}>{premieres[1].day} · 00:00</span>
+          </a>
+        )}
+      </div>
       <p class="mt-10 max-w-[48ch] text-[clamp(17px,1.9vw,25px)] leading-snug" data-type>
         Was 1999 aus Jugend, Rebellion, Anarchie und leichtsinnigem Wahn begann, beginnt 27 Jahre später von vorn. WIR NENNEN UNS ist ein eigensinniges Projekt, das es eigentlich gar nicht geben dürfte. Es gibt es trotzdem, mehr als je zuvor. Ein Gedanke, ein Werdegang, ein kleines Wunder.
       </p>
@@ -61,12 +72,14 @@ const members = [
       </div>
 
       <!-- Premieren-Sticker -->
-      <a href={watch(premiere.yt)} target="_blank" rel="noopener" data-sticker
-         class="absolute right-[4vw] top-[14vh] hidden h-52 w-52 rotate-12 flex-col items-center justify-center rounded-full bg-acid p-6 text-center shadow-[6px_6px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:h-64 lg:w-64">
-        <span class="font-mono text-[11px] uppercase tracking-[.2em]">Premiere</span>
-        <span class="font-black text-xl leading-none lg:text-2xl">{premiere.title}</span>
-        <span class="mt-2 font-mono text-sm font-bold" data-countdown={premiere.at}>28.12. · 00:00</span>
-      </a>
+      {premieres[0] && (
+        <a href={watch(premieres[0].yt)} target="_blank" rel="noopener" data-sticker
+           class="absolute right-[4vw] top-[14vh] hidden h-52 w-52 rotate-12 flex-col items-center justify-center rounded-full bg-acid p-6 text-center shadow-[6px_6px_0_#0e0e0e] transition hover:rotate-0 md:flex lg:h-64 lg:w-64">
+          <span class="font-mono text-[11px] uppercase tracking-[.2em]">Premiere</span>
+          <span class="font-black text-xl leading-none lg:text-2xl">{premieres[0].title}</span>
+          <span class="mt-2 font-mono text-sm font-bold" data-countdown={premieres[0].at}>{premieres[0].day} · 00:00</span>
+        </a>
+      )}
     </section>
 
     <!-- Laufbänder, gekreuzt -->
@@ -96,16 +109,18 @@ const members = [
         {songs.map((s) => (
           <li data-reveal>
             <div data-peek={thumb(s.yt)}
-               class="group relative grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[5rem_1fr_auto] md:px-3">
-              <span class="font-mono text-sm text-blood">{s.nr}</span>
-              <span>
+               class="group relative grid grid-cols-[5.5rem_1fr] items-start gap-x-4 border-b-2 border-ink py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[2.5rem_9rem_1fr_auto] md:gap-x-6 md:px-3">
+              <span class="col-start-1 row-start-1 font-mono text-sm leading-none text-blood md:pt-2">{s.nr}</span>
+              <img src={`${base}${s.cover}`} alt={`Cover ${s.title}`} width="360" height="360" loading="lazy"
+                   class="col-start-1 row-start-1 mt-6 aspect-square w-full border-2 border-ink object-cover transition duration-300 group-hover:-rotate-3 group-hover:border-acid md:col-start-2 md:mt-0" />
+              <span class="col-start-2 row-start-1 min-w-0 md:col-start-3">
                 <a href={s.smart ?? watch(s.yt)} target="_blank" rel="noopener" aria-label={s.smart ? `${s.title} hören auf Spotify, iTunes und mehr` : `${s.title} Premiere auf YouTube`} class="after:absolute after:inset-0"><span class="inline-block max-w-full font-black text-[clamp(24px,5vw,80px)] uppercase leading-none [overflow-wrap:anywhere] transition-transform duration-300 group-hover:translate-x-3">{s.display ?? s.title}</span></a>
                 {s.tag && <span class="ml-3 inline-block -rotate-3 bg-acid px-2 py-0.5 align-middle font-mono text-xs font-bold uppercase tracking-widest text-ink">{s.tag}</span>}
                 <span class="mt-2 block max-w-[60ch] text-base opacity-70">{s.text}</span>
                 {s.smart && <span class="mt-2 block font-mono text-[11px] uppercase tracking-[.15em] text-blood group-hover:text-acid">{services.join(' · ')}{s.sc && <> · <a href={s.sc} target="_blank" rel="noopener" aria-label={`${s.title} auf SoundCloud`} class="relative z-10 decoration-2 underline-offset-2 hover:underline">SoundCloud</a></>}</span>}
                 {s.presave && !s.smart && <a href={s.presave} target="_blank" rel="noopener" aria-label={`${s.title} auf Spotify vormerken`} class="relative z-10 mt-4 inline-block -rotate-1 bg-ink px-3 py-2 font-mono text-xs font-bold uppercase tracking-[.12em] text-paper transition hover:!bg-blood hover:!text-paper group-hover:bg-acid group-hover:text-ink">Auf Spotify vormerken ↗</a>}
               </span>
-              <span class="col-start-2 mt-3 md:col-start-3 md:mt-0">
+              <span class="col-start-2 mt-3 md:col-start-4 md:row-start-1 md:mt-2">
                 {s.smart
                   ? <span class="inline-block -rotate-2 bg-ink px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[.15em] text-paper transition group-hover:bg-acid group-hover:text-ink">▶ Hören</span>
                   : <span class="font-mono text-sm">{s.info} ↗</span>}

@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Neu bauen kurz nach jeder Premiere (0 Uhr Wien = 23 Uhr UTC am Vortag), damit Reihenfolge und Sticker umspringen.
+  # Mehrere Versuche, weil GitHub geplante Läufe manchmal verspätet startet.
+  schedule:
+    - cron: '3,33 23 27 12 *'
+    - cron: '13 5 28 12 *'
+    - cron: '3,33 23 15 1 *'
+    - cron: '13 5 16 1 *'
 
 permissions:
   contents: read

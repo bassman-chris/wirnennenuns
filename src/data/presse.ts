@@ -2,11 +2,12 @@
 // Downloads, die noch fehlen, einfach leer lassen. Die Seite zeigt dann "folgt".
 // Dropbox-Links: beim Teilen-Link am Ende ?dl=1 statt ?dl=0, dann lädt er direkt herunter.
 
+import { inOrder, isSoon } from './band';
+
 export type PressTrack = {
   title: string;
   display?: string;
   released: string; // Erscheinungsdatum
-  soon?: boolean; // noch nicht erschienen: „Erscheint“ statt „Erschienen“, Knopf „Premiere“
   length: string;
   isrc?: string;
   ean?: string;
@@ -21,19 +22,18 @@ export type PressTrack = {
   credits?: [string, string][]; // aus der YouTube-Beschreibung
 };
 
-export const tracks: PressTrack[] = [
+export const tracks: PressTrack[] = inOrder<PressTrack>([
   {
     title: 'FRAG MICH MAL',
     credits: [['Text, Gesang', 'Stuard (2026)'], ['Bass', 'Christian Rieger'], ['Gitarre', 'Freak Weber'], ['Schlagzeug', 'Oliver Woller'], ['Aufgenommen', 'Wiener Neudorf 2013, Andelsbuch 2026'], ['Mix, Master', 'Christian Rieger 2026'], ['Video', 'Christian Rieger 2026']],
     released: '16.01.2027',
-    soon: true,
     length: '4:28',
     cover: 'cover-frag-mich-mal.jpg',
     coverWeb: 'cover-frag-mich-mal-700.jpg',
     mp3: 'WIR-NENNEN-UNS-FRAG-MICH-MAL.mp3',
     wav: 'https://www.dropbox.com/scl/fi/wc5gla0do3ouu4xwuts2f/WIR-NENNEN-UNS-FRAG-MICH-MAL.wav?rlkey=9f8b901ezrysurqod8bv7b5vp&dl=1',
     yt: 'fBN95uAAvQo',
-    note: 'Die nächste Single. Das Video hat am 16.01.2027 um Mitternacht Premiere auf YouTube.',
+    note: 'Die erste Single 2027. Das Video hat am 16.01.2027 um Mitternacht Premiere auf YouTube.',
   },
   {
     title: 'HALT MICH FEST',
@@ -96,7 +96,7 @@ export const tracks: PressTrack[] = [
     smart: 'https://smartlinks.artistcamp.com/9008798751587/',
     note: 'Der Anfang: 1999 beim einzigen Auftritt im Ayers Rock in Baden gespielt, 27 Jahre später neu aufgenommen.',
   },
-];
+]);
 
 // Dropbox-Ordner mit den WAV-Dateien (dl=0: Ordner ansehen, dl=1: alles als ZIP laden)
 export const wavFolder = 'https://www.dropbox.com/scl/fo/id8m2nttmzxnw536hvw08/AJJw0BVXbHES3txrccc1bvg?rlkey=vfh7rb94gwm7hw3fhngren8al&dl=0';
@@ -111,12 +111,15 @@ export const credits = [
   ['Label', '34TO7RECORDS'],
 ];
 
+// nächster Release, ergibt sich beim Bauen aus dem Datum
+const next = tracks.filter((t) => isSoon(t.released)).sort((a, b) => a.released.split('.').reverse().join('').localeCompare(b.released.split('.').reverse().join('')))[0];
+
 export const facts = [
   ['Herkunft', 'Baden bei Wien, Niederösterreich'],
   ['Stil', 'Indie, Alternative, Post-Punk, deutschsprachig, Sprechgesang'],
   ['Seit', '1999, neu gestartet 2026'],
   ['Releases', '4 Singles mit Video, 2026'],
-  ['Als Nächstes', 'FRAG MICH MAL, 16.01.2027'],
+  ...(next ? [['Als Nächstes', `${next.title}, ${next.released}`]] : []),
 ];
 
 export const photos = [

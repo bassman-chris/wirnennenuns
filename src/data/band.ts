@@ -22,6 +22,7 @@ export type Song = {
   title: string;
   display?: string; // Anzeige mit Trennhilfe, z. B. weicher Trennstrich
   yt: string; // YouTube-ID
+  cover: string; // public/img/cover, 360 px, WebP
   info: string; // Länge oder Datum
   tag?: string;
   premiere?: { at: string; day: string }; // Aufkleber mit Countdown am Video, Wiener Zeit
@@ -31,11 +32,23 @@ export type Song = {
   text: string;
 };
 
+// Bis zur Premiere von HALT MICH FEST steht der Song vor FRAG MICH MAL, danach gilt wieder die normale Reihenfolge.
+// Entschieden wird beim Bauen. Der Zeitplan in .github/workflows/deploy.yml baut kurz nach jeder Premiere neu.
+// Zum Testen: BUILD_NOW=2026-12-28T00:05:00+01:00 npm run build
+const now = process.env.BUILD_NOW ? Date.parse(process.env.BUILD_NOW) : Date.now();
+// '28.12.2026' liegt noch in der Zukunft (Wiener Zeit, gilt für Winterzeit)
+export const isSoon = (date: string) => now < Date.parse(`${date.split('.').reverse().join('-')}T00:00:00+01:00`);
+export const inOrder = <T extends { title: string }>(list: T[]): T[] =>
+  now < Date.parse('2026-12-28T00:00:00+01:00')
+    ? [...list.filter((x) => x.title === 'HALT MICH FEST'), ...list.filter((x) => x.title !== 'HALT MICH FEST')]
+    : list;
+
 // Reihenfolge: neuester Release oben, ältester unten. nr = Release-Nummer (01 = erster Release).
-export const songs: Song[] = [
+export const songs: Song[] = inOrder<Song>([
   {
     nr: '05',
     title: 'FRAG MICH MAL',
+    cover: 'img/cover/frag-mich-mal.webp',
     tag: 'Single',
     premiere: { at: '2027-01-16T00:00:00+01:00', day: '16.01.' },
     yt: 'fBN95uAAvQo',
@@ -45,6 +58,7 @@ export const songs: Song[] = [
   {
     nr: '04',
     title: 'HALT MICH FEST',
+    cover: 'img/cover/halt-mich-fest.webp',
     tag: 'Single',
     premiere: { at: '2026-12-28T00:00:00+01:00', day: '28.12.' },
     yt: 'XFFq8LqOdJY',
@@ -55,6 +69,7 @@ export const songs: Song[] = [
   {
     nr: '03',
     title: 'REST IN PEACE',
+    cover: 'img/cover/rest-in-peace.webp',
     tag: 'Single',
     yt: 'D2hh5c03bO8',
     smart: smart('9008798776023'),
@@ -65,6 +80,7 @@ export const songs: Song[] = [
   {
     nr: '02',
     title: 'MAUF',
+    cover: 'img/cover/mauf.webp',
     tag: 'Single',
     yt: '3YUTvivUr2c',
     smart: smart('9008798776009'),
@@ -75,6 +91,7 @@ export const songs: Song[] = [
   {
     nr: '01',
     title: 'GEDANKENWERDEGANG',
+    cover: 'img/cover/gedankenwerdegang.webp',
     tag: 'Single',
     display: 'GEDANKEN\u00ADWERDEGANG',
     yt: 'QiUvZnbwnck',
@@ -83,10 +100,13 @@ export const songs: Song[] = [
     info: '4:05',
     text: 'Hier hat alles angefangen: 1999 beim ersten Auftritt im Ayers Rock gespielt, 27 Jahre später neu interpretiert.',
   },
-];
+]);
 
-// Großer Aufkleber ganz oben: die nächste Premiere, Wiener Zeit. Nach dem 28.12.2026 auf FRAG MICH MAL umstellen.
-export const premiere = { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00' };
+// Aufkleber ganz oben, Wiener Zeit: der erste groß und gelb, der zweite kleiner und rot. Vergangene Premieren fallen beim nächsten Bauen weg.
+export const premieres = [
+  { title: 'HALT MICH FEST', yt: 'XFFq8LqOdJY', at: '2026-12-28T00:00:00+01:00', day: '28.12.' },
+  { title: 'FRAG MICH MAL', yt: 'fBN95uAAvQo', at: '2027-01-16T00:00:00+01:00', day: '16.01.' },
+].filter((x) => now < Date.parse(x.at));
 
 export const youtube = 'https://www.youtube.com/@wirnennenuns';
 export const playlist = 'https://www.youtube.com/playlist?list=PLWrqBEIShTrM';
